@@ -1,0 +1,7 @@
+build/
+work/
+.tools/
+.npm-cache/
+*.app
+.DS_Store
+third_party/mediaremote-adapter/build/
