@@ -14,12 +14,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         island = IslandController()
         MediaEngine.shared.start()
+        PluginHost.shared.start()
         setupStatusItem()
         hotKeys.install()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         MediaEngine.shared.stop()
+        PluginHost.shared.stop()
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -48,14 +50,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         add("Show Island", #selector(showIsland))
         menu.addItem(.separator())
+        for snapshot in PluginStatusModel.shared.snapshots.isEmpty
+            ? fallbackPluginMenu()
+            : PluginStatusModel.shared.snapshots {
+            let item = menu.addItem(withTitle: snapshot.displayName, action: #selector(togglePlugin(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = snapshot.id
+            item.state = PluginHost.shared.isEnabled(snapshot.id) ? .on : .off
+        }
+        menu.addItem(.separator())
         add("Quit Krabi Island", #selector(quit), "q")
+        menu.delegate = self
         item.menu = menu
         statusItem = item
+    }
+
+    private func fallbackPluginMenu() -> [PluginSnapshot] {
+        [
+            PluginSnapshot(id: "chatgpt", displayName: "ChatGPT", enabled: true, phase: .unknown, symbolName: "bubble.left.and.bubble.right", bundleIDs: [], updatedAt: Date()),
+            PluginSnapshot(id: "orca", displayName: "Orca", enabled: true, phase: .unknown, symbolName: "circle.hexagongrid", bundleIDs: [], updatedAt: Date()),
+            PluginSnapshot(id: "cursor", displayName: "Cursor", enabled: true, phase: .unknown, symbolName: "chevron.left.forwardslash.chevron.right", bundleIDs: [], updatedAt: Date()),
+        ]
     }
 
     @objc func showIsland() { island?.show() }
     @objc func quit() { NSApp.terminate(nil) }
     func toggleIsland() { island?.toggle() }
+
+    @objc func togglePlugin(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? String else { return }
+        let enabled = !PluginHost.shared.isEnabled(id)
+        PluginHost.shared.setEnabled(id, enabled)
+        sender.state = enabled ? .on : .off
+    }
+}
+
+extension AppDelegate: NSMenuDelegate {
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        for item in menu.items {
+            guard let id = item.representedObject as? String else { continue }
+            item.state = PluginHost.shared.isEnabled(id) ? .on : .off
+        }
+    }
 }
 
 final class HotKeys {
@@ -109,6 +145,13 @@ enum Debug {
             break
         }
         switch url.path {
+        case "/plugins":
+            var phases: [String: PluginPhase] = [:]
+            for id in PluginHost.shared.registeredIDs {
+                if let raw = q(id), let phase = PluginPhase(rawValue: raw) { phases[id] = phase }
+            }
+            if q("clear") == "1" { PluginHost.shared.clearDemo() }
+            else { PluginHost.shared.applyDemo(phases) }
         case "/demo":
             MediaEngine.shared.holdDemo = true
             demoMedia(playing: q("playing") != "0")
@@ -152,10 +195,15 @@ enum Debug {
     static func writeState(to path: String) {
         let model = IslandModel.shared
         let media = MediaModel.shared
+        let plugins = PluginStatusModel.shared.snapshots.map {
+            "plugin id=\($0.id) enabled=\($0.enabled) phase=\($0.phase.rawValue) status=\($0.displayStatus)"
+        }.joined(separator: "\n")
         let text = """
         mode=\(model.mode) display=\(model.displayMode) peek=\(String(describing: model.peek)) pinned=\(model.pinned) hovering=\(model.hovering)
         size=\(Int(model.targetSize.width))x\(Int(model.targetSize.height)) notch=\(model.geometry.hasNotch) bar=\(Int(model.geometry.barHeight)) base=\(Int(model.geometry.baseWidth))
         media active=\(media.active) playing=\(media.playing) title=\(media.title) artist=\(media.artist) duration=\(media.duration)
+        compact=\(model.compactKind)
+        \(plugins)
         """
         try? text.write(to: URL(fileURLWithPath: path), atomically: true, encoding: .utf8)
     }

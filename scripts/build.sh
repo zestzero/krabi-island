@@ -41,9 +41,17 @@ cp "$ADAPTER/LICENSE" "$APP/Contents/Resources/MediaRemoteAdapter-LICENSE"
 
 echo "==> Compiling Swift"
 ARCH="$(uname -m)"
+SWIFT_FILES=()
+while IFS= read -r file; do
+  SWIFT_FILES+=("$file")
+done < <(find "$ROOT/src" -name '*.swift' | sort)
+if [ "${#SWIFT_FILES[@]}" -eq 0 ]; then
+  echo "no Swift sources found under src/" >&2
+  exit 1
+fi
 swiftc -O -swift-version 5 -module-name KrabiIsland \
   -target "${ARCH}-apple-macosx14.0" \
-  -o "$APP/Contents/MacOS/KrabiIsland" "$ROOT"/src/*.swift
+  -o "$APP/Contents/MacOS/KrabiIsland" "${SWIFT_FILES[@]}"
 strip -STx "$APP/Contents/MacOS/KrabiIsland" || true
 
 echo "==> Writing Info.plist"

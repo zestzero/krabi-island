@@ -4,7 +4,7 @@ import Observation
 
 enum IslandMode: Equatable { case compact, peek, expanded }
 enum PeekKind: Equatable { case track }
-enum CompactKind: Equatable { case idle, media }
+enum CompactKind: Equatable { case idle, media, ai }
 
 struct IslandGeometry: Equatable {
     var hasNotch = false
@@ -36,18 +36,26 @@ final class IslandModel {
     }
 
     var compactKind: CompactKind {
-        MediaModel.shared.active && MediaModel.shared.playing ? .media : .idle
+        if MediaModel.shared.active && MediaModel.shared.playing { return .media }
+        if PluginStatusModel.shared.hasActivity { return .ai }
+        return .idle
     }
 
     func wing(for kind: CompactKind) -> CGFloat {
         switch kind {
         case .idle: return 0
-        case .media: return 36
+        case .media, .ai: return 36
         }
     }
 
-    var expandedContentHeight: CGFloat {
+    var mediaCardHeight: CGFloat {
         MediaModel.shared.active ? 138 : 72
+    }
+
+    var pluginListHeight: CGFloat { 86 }
+
+    var expandedContentHeight: CGFloat {
+        mediaCardHeight + 10 + pluginListHeight
     }
 
     var topInset: CGFloat { 0 }

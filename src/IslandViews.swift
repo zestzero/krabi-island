@@ -12,6 +12,7 @@ struct IslandRoot: View {
 struct IslandView: View {
     var body: some View {
         let model = IslandModel.shared
+        let _ = PluginStatusModel.shared.snapshots
         let mode = model.displayMode
         let size = model.targetSize
         let shape = IslandShape(flare: model.flare, radius: model.cornerRadius)
@@ -74,6 +75,8 @@ struct CompactContent: View {
             } else {
                 Image(systemName: "music.note").font(.system(size: 11, weight: .semibold)).transition(pop)
             }
+        case .ai:
+            AICompactIcon(snapshot: PluginStatusModel.shared.featured).transition(pop)
         case .idle:
             EmptyView()
         }
@@ -84,6 +87,8 @@ struct CompactContent: View {
         case .media:
             Waveform(playing: MediaModel.shared.playing, color: MediaModel.shared.accent)
                 .frame(width: 16, height: 12).transition(pop)
+        case .ai:
+            ActivityPulse(active: true, color: .white).frame(width: 16, height: 12).transition(pop)
         case .idle:
             EmptyView()
         }
@@ -144,8 +149,11 @@ struct ExpandedContent: View {
                 IslandHeader().frame(height: 36)
             }
             MediaCard()
-                .frame(height: model.expandedContentHeight)
+                .frame(height: model.mediaCardHeight)
                 .padding(.top, Space.cardTop)
+            AIToolsList()
+                .frame(height: model.pluginListHeight)
+                .padding(.top, 10)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, model.cardInset + model.flare)

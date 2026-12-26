@@ -1,0 +1,30 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Krabi Island is a macOS 14+ menu-bar accessory built with swiftc; there is no Xcode project.
+  v1 plugins are built-in Swift modules compiled into the app.
+  Status plugins must not read prompts, replies, tokens, Keychain items, or conversation stores.
+  Do not vendor Veylit sources. Keep reverse-engineering artifacts under work/.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
