@@ -31,3 +31,5 @@ swiftc -parse-as-library -swift-version 5 -module-name IconPackagingTests \
   -o "$BUILD/IconPackagingTests" \
   "$ROOT/tests/IconPackagingTests.swift"
 "$BUILD/IconPackagingTests" "$ROOT"
+zsh "$ROOT/tests/ReleaseVersionTests.sh"
+zsh "$ROOT/tests/ReleasePublishTests.sh"
