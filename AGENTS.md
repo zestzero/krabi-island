@@ -15,7 +15,7 @@
 - Now Playing uses the vendored BSD-3 `mediaremote-adapter` under `third_party/`; the first build compiles that helper with CMake.
 - The island presents compact, peek, and expanded states. The highest-ranked presentable source owns compact wings and the expanded card; default order is Music, ChatGPT, Orca, Cursor.
 - ChatGPT, Orca, and Cursor status plugins are built-in modules under `src/plugins/`; enablement persists in UserDefaults keys `plugin.<id>.enabled`, and ranking persists in `island.sourcePriority`.
-- OpenSpec main specs cover `island-overlay`, `now-playing`, `plugin-host`, `ai-tool-status`, and `settings`; completed changes are archived under `openspec/changes/archive/`.
+- OpenSpec main specs cover `island-overlay`, `now-playing`, `plugin-host`, `ai-tool-status`, and `settings`; completed changes are archived under `openspec/changes/archive/`. Planning uses the repo OpenSpec skills only.
 - Reverse-engineering artifacts stay under gitignored `work/`; local Cursor hook state under `.cursor/hooks/state/` is also gitignored.
 - The app exposes a `railay` debug URL scheme for demo media, plugin phases, snapshots, state dumps, Settings, and source priority.
 - Current app version is `0.1.0` in `assets/Info.plist`. Recent commits use Conventional Commit subjects; earlier history used sentence-style subjects.

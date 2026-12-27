@@ -58,6 +58,12 @@ Open Settings from the menu-bar icon. Rank Music, ChatGPT, Orca, and Cursor, tur
 
 The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock and the Cmd-Tab switcher.
 
+## Download
+
+Download the latest zip or DMG from [GitHub Releases](https://github.com/zestzero/railay-island/releases), then move `Railay Island.app` to Applications.
+
+Railay Island needs an Apple Silicon Mac running macOS 14 or later. The app is ad-hoc signed, so the first launch is right-click, Open.
+
 ## Build
 
 ```bash

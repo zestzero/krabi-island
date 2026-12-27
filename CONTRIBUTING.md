@@ -17,7 +17,7 @@ The first build compiles the vendored Now Playing helper in `third_party/mediare
 ## Workflow
 
 1. Branch from `main`. Prefer names like `fix/short-description` or `feat/short-description`.
-2. Plan behavior changes with OpenSpec before coding. Keep `openspec/specs/` as the source of truth for shipped behavior.
+2. Plan behavior changes with OpenSpec skills before coding. Keep `openspec/specs/` as the source of truth for shipped behavior.
 3. Keep the change focused. Do not mix unrelated refactors into a feature or fix.
 4. Validate with unit tests and a live check of the island.
 5. Open a pull request against `main`.
@@ -53,6 +53,10 @@ Status plugins must not read prompts, replies, session titles, account emails, t
 - Cursor hook state under `.cursor/hooks/state/`
 - Secrets, tokens, or personal account data
 - Reverse-engineering dumps outside the documented notes in `docs/`
+
+## Release
+
+Merges to `main` publish automatically. CI bumps the version from Conventional Commit subjects, tags `vX.Y.Z`, and attaches a zip, a DMG, and checksums to the GitHub Release. Do not push version tags by hand. Keep Conventional Commit subjects so the bump type is correct: `feat:` is minor, `feat!:` or `BREAKING CHANGE` is major, and every other commit is patch.
 
 ## Pull requests
 

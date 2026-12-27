@@ -7,6 +7,7 @@ context: |
   Status plugins must not read prompts, replies, session titles, account emails, tokens, Keychain items, or conversation stores.
   Orca featured details may use session workspace, repo, agent kind, session state, and usage percentages.
   Do not vendor Veylit sources. Keep reverse-engineering artifacts under work/.
+  Plan behavior changes with OpenSpec skills and openspec/changes/.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
