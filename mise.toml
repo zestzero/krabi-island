@@ -1,0 +1,20 @@
+[tools]
+cmake = "3.31.6"
+gh = "2.108.0"
+
+[tasks.build]
+description = "Build Railay Island.app"
+run = "./scripts/build.sh"
+
+[tasks.test]
+description = "Run unit tests"
+run = "./scripts/test.sh"
+
+[tasks.package]
+description = "Build and package zip, DMG, and checksums"
+depends = ["build"]
+run = "./scripts/package.sh"
+
+[tasks.release]
+description = "Publish a GitHub Release from this Mac"
+run = "./scripts/release.sh"

@@ -4,11 +4,12 @@ Thanks for helping improve Railay Island. This is a macOS 14+ menu-bar accessory
 
 ## Setup
 
-You need macOS 14 or later, Xcode command-line tools, and CMake.
+You need macOS 14 or later, Xcode command-line tools, and [mise](https://mise.jdx.dev/).
 
 ```bash
-./scripts/build.sh
-./scripts/test.sh
+mise install
+mise run build
+mise run test
 open "build/Railay Island.app"
 ```
 
@@ -38,7 +39,7 @@ Example: `fix: morph island size, shadow, and content together`
 ## Tests
 
 - Add or update unit tests under `tests/` for extracted logic.
-- Run `./scripts/test.sh` before opening a pull request.
+- Run `mise run test` before opening a pull request.
 - For island UI changes, check compact, peek, and expanded on a live notch when one is available.
 - README feature images must be live screenshots captured from the actual notch.
 
@@ -56,7 +57,14 @@ Status plugins must not read prompts, replies, session titles, account emails, t
 
 ## Release
 
-Merges to `main` publish automatically. CI bumps the version from Conventional Commit subjects, tags `vX.Y.Z`, and attaches a zip, a DMG, and checksums to the GitHub Release. Do not push version tags by hand. Keep Conventional Commit subjects so the bump type is correct: `feat:` is minor, `feat!:` or `BREAKING CHANGE` is major, and every other commit is patch.
+Publish from a clean `main` checkout on an Apple Silicon Mac:
+
+```bash
+mise install
+mise run release
+```
+
+`mise run release` bumps the version from Conventional Commit subjects when needed, tags `vX.Y.Z`, and attaches a zip, a DMG, and checksums to the GitHub Release. Keep Conventional Commit subjects so the bump type is correct: `feat:` is minor, `feat!:` or `BREAKING CHANGE` is major, and every other commit is patch. Merges to `main` do not publish by themselves.
 
 ## Pull requests
 

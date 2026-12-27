@@ -30,6 +30,9 @@ Match the current local build. Alternative considered: notarization. That needs 
 ### Skip only the bot bump commit
 The `chore: release X.Y.Z` commit is the loop guard. Every other `main` merge publishes, including docs.
 
+### Pause automatic CI until a Mac runner is available
+Keep `.github/workflows/ci.yml`, but trigger it only with `workflow_dispatch`. Alternative considered: keep automatic pull request checks. That left jobs queued on unavailable Mac runners and blocked the pull request.
+
 ## Risks / Trade-offs
 
 - [Every main merge publishes] → Accept extra patch releases; keep Conventional Commit subjects accurate.

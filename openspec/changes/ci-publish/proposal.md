@@ -6,7 +6,7 @@ Users cannot download a Railay Island build today. Releases should come from Git
 
 ## What Changes
 
-- Add pull-request and `main` CI that runs unit tests and a full app build.
+- Add a CI workflow that can run unit tests and a full app build, paused until a hosted Mac runner is available.
 - Publish a GitHub Release on every merge to `main`, with automatic Conventional Commit version bumps.
 - Attach an Apple Silicon zip, DMG, and checksums to each release.
 - Document the download and automatic release flow.

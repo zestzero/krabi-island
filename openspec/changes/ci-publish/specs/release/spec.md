@@ -7,10 +7,14 @@ Publishes downloadable Apple Silicon Railay Island builds from GitHub Releases w
 ## ADDED Requirements
 
 ### Requirement: Pull request and main checks
-The repository SHALL run unit tests and a full app build on pull requests and on pushes to `main`. Those checks SHALL NOT publish a release.
+The repository SHALL keep a CI workflow that can run unit tests and a full app build. Automatic pull request and `main` runs SHALL stay paused until a hosted Mac runner is available. A manual run SHALL NOT publish a release.
 
-#### Scenario: Pull request checks
+#### Scenario: Pull request checks stay paused
 - **WHEN** a pull request is opened or updated
+- **THEN** the CI workflow does not start a Mac build job, and no GitHub Release is created
+
+#### Scenario: Manual CI run
+- **WHEN** a maintainer starts the CI workflow by hand and a Mac runner is available
 - **THEN** unit tests and the app build run, and no GitHub Release is created
 
 ### Requirement: Automatic main publish

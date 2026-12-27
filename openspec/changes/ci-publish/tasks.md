@@ -12,7 +12,7 @@
 
 ## 3. Workflows and docs
 
-- [x] 3.1 Add `.github/workflows/ci.yml` for pull request and `main` test/build checks, and verify the workflow file is present
+- [x] 3.1 Add `.github/workflows/ci.yml` for manual test/build checks, keep automatic pull request and `main` runs paused, and verify the workflow file is present
 - [x] 3.2 Add `.github/workflows/release.yml` for automatic `main` publishes, and verify the workflow skips `chore: release X.Y.Z`
 - [x] 3.3 Document download and automatic release behavior in README and CONTRIBUTING, and verify those sections point at GitHub Releases
 

@@ -67,11 +67,12 @@ Railay Island needs an Apple Silicon Mac running macOS 14 or later. The app is a
 ## Build
 
 ```bash
-./scripts/build.sh
-./scripts/test.sh
+mise install
+mise run build
+mise run test
 open "build/Railay Island.app"
 ```
 
-Requires macOS 14 or later, Xcode command-line tools, and CMake. The first build compiles the vendored helper into `third_party/mediaremote-adapter/build/`.
+Requires macOS 14 or later, Xcode command-line tools, and [mise](https://mise.jdx.dev/). `mise install` provides CMake. The first build compiles the vendored helper into `third_party/mediaremote-adapter/build/`.
 
 Now Playing uses the BSD-3 [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter). Investigation notes live in [`docs/reverse-engineering.md`](docs/reverse-engineering.md). Contribution notes live in [`CONTRIBUTING.md`](CONTRIBUTING.md).
