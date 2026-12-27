@@ -1,0 +1,16 @@
+#!/bin/zsh
+set -e
+cd "$(dirname "$0")/.."
+ROOT="$(pwd)"
+BUILD="$ROOT/build"
+mkdir -p "$BUILD"
+ARCH="$(uname -m)"
+swiftc -swift-version 5 -module-name PriorityTests \
+  -target "${ARCH}-apple-macosx14.0" \
+  -o "$BUILD/PriorityTests" \
+  "$ROOT/src/SourcePriority.swift" \
+  "$ROOT/src/OrcaDetails.swift" \
+  "$ROOT/src/plugins/ActivityProbe.swift" \
+  "$ROOT/src/plugins/PluginTypes.swift" \
+  "$ROOT/tests/PriorityTests.swift"
+"$BUILD/PriorityTests"

@@ -4,7 +4,8 @@ skillsScope: project
 context: |
   Krabi Island is a macOS 14+ menu-bar accessory built with swiftc; there is no Xcode project.
   v1 plugins are built-in Swift modules compiled into the app.
-  Status plugins must not read prompts, replies, tokens, Keychain items, or conversation stores.
+  Status plugins must not read prompts, replies, session titles, account emails, tokens, Keychain items, or conversation stores.
+  Orca featured details may use session workspace, repo, agent kind, session state, and usage percentages.
   Do not vendor Veylit sources. Keep reverse-engineering artifacts under work/.
 
 # Per-artifact rules (optional)

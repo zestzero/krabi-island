@@ -7,25 +7,62 @@ final class OrcaPlugin: IslandPlugin {
     let symbolName = "circle.hexagongrid"
     let bundleIDs = ["com.stablyai.orca"]
 
-    func refresh() -> PluginPhase {
-        guard ActivityProbe.isRunning(bundleIDs: bundleIDs) else { return .unavailable }
-        guard let cli = cliPath() else { return .unknown }
+    private let usageQueue = DispatchQueue(label: "krabi.orca.usage", qos: .utility)
+    private let usageLock = NSLock()
+    private var cachedUsage: [UsageSample] = []
+    private var lastUsageAt = Date.distantPast
+    private var usageInFlight = false
+
+    func refresh() -> PluginReading {
+        guard ActivityProbe.isRunning(bundleIDs: bundleIDs) else { return PluginReading(phase: .unavailable) }
+        guard let cli = cliPath() else { return PluginReading(phase: .unknown) }
         guard let statusData = ActivityProbe.run(cli, ["status", "--json"], timeout: ActivityProbe.cliTimeout),
-              let status = ActivityProbe.jsonObject(statusData) else { return .unknown }
+              let status = ActivityProbe.jsonObject(statusData) else { return PluginReading(phase: .unknown) }
         let result = status["result"] as? [String: Any]
         let app = result?["app"] as? [String: Any]
-        if (app?["running"] as? Bool) == false { return .unavailable }
+        if (app?["running"] as? Bool) == false { return PluginReading(phase: .unavailable) }
 
-        guard let listData = ActivityProbe.run(cli, ["agent", "list", "--json"], timeout: ActivityProbe.cliTimeout),
-              let text = String(data: listData, encoding: .utf8) else { return .unknown }
-        let states = Self.agentStates(in: text)
-        if states.contains(where: Self.isBusy) { return .busy }
-        if states.contains(where: Self.isWaiting) { return .waiting }
-        return .idle
+        guard let listData = ActivityProbe.run(cli, ["agent", "list", "--json"], timeout: ActivityProbe.cliTimeout) else {
+            return PluginReading(phase: .unknown, usage: currentUsage())
+        }
+        let sessions = OrcaDetails.sessions(from: listData)
+        let running = sessions.filter(\.isRunning)
+        let phase = OrcaDetails.phase(from: sessions, fallback: .idle)
+        refreshUsageIfNeeded(cli: cli, agents: running.map(\.agent))
+        return PluginReading(
+            phase: phase,
+            sessions: OrcaDetails.runningSessions(from: sessions),
+            usage: currentUsage(),
+            runningCount: running.count
+        )
     }
 
     func activate() {
         ActivityProbe.activate(bundleIDs: bundleIDs)
+    }
+
+    private func refreshUsageIfNeeded(cli: String, agents: [String]) {
+        usageQueue.async { [weak self] in
+            guard let self else { return }
+            self.usageLock.lock()
+            let busy = self.usageInFlight || Date().timeIntervalSince(self.lastUsageAt) < OrcaDetails.usageInterval
+            if !busy { self.usageInFlight = true }
+            self.usageLock.unlock()
+            if busy { return }
+            let data = ActivityProbe.run(cli, ["account", "list", "--json"], timeout: OrcaDetails.usageTimeout)
+            let parsed = data.map { OrcaDetails.usage(from: $0, preferredAgents: agents) }
+            self.usageLock.lock()
+            if let parsed { self.cachedUsage = parsed }
+            self.lastUsageAt = Date()
+            self.usageInFlight = false
+            self.usageLock.unlock()
+        }
+    }
+
+    private func currentUsage() -> [UsageSample] {
+        usageLock.lock()
+        defer { usageLock.unlock() }
+        return cachedUsage
     }
 
     private func cliPath() -> String? {
@@ -37,24 +74,5 @@ final class OrcaPlugin: IslandPlugin {
             extras.append(app.appendingPathComponent("Contents/Resources/bin/orca").path)
         }
         return ActivityProbe.resolveExecutable(named: "orca", extraPaths: extras)
-    }
-
-    private static func isBusy(_ state: String) -> Bool {
-        ["working", "running", "busy", "generating"].contains(state)
-    }
-
-    private static func isWaiting(_ state: String) -> Bool {
-        ["waiting", "blocked", "needs_input", "awaiting_user", "question", "ask"].contains(state)
-    }
-
-    /// Reads only `state` / `mainAgentState` values from agent-list JSON.
-    private static func agentStates(in json: String) -> [String] {
-        let pattern = #""(?:state|mainAgentState)"\s*:\s*"([^"]+)""#
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
-        let range = NSRange(json.startIndex..., in: json)
-        return regex.matches(in: json, range: range).compactMap { match in
-            guard match.numberOfRanges > 1, let swiftRange = Range(match.range(at: 1), in: json) else { return nil }
-            return String(json[swiftRange]).lowercased()
-        }
     }
 }
