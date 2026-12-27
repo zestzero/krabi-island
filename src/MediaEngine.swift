@@ -183,7 +183,9 @@ final class MediaEngine: @unchecked Sendable {
             if newTrack {
                 let first = m.trackKey.isEmpty
                 m.trackKey = key
-                if playing && !first { IslandModel.shared.showPeek(.track) }
+                if playing && !first && IslandModel.shared.featuredSource == .music {
+                    IslandModel.shared.showPeek(.track)
+                }
             }
         }
     }

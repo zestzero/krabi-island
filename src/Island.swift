@@ -32,7 +32,7 @@ final class IslandController {
     private let host: IslandHostingView<IslandRoot>
     private let model = IslandModel.shared
     private var screen: NSScreen
-    private let canvas = CGSize(width: 760, height: 380)
+    private let canvas = CGSize(width: 760, height: 460)
     private var centerX: CGFloat = 0
     private var monitors: [Any] = []
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []

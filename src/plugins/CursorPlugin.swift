@@ -6,8 +6,8 @@ final class CursorPlugin: IslandPlugin {
     let symbolName = "chevron.left.forwardslash.chevron.right"
     let bundleIDs = ["com.todesktop.230313mzl4w4u92", "co.anysphere.cursor.nightly"]
 
-    func refresh() -> PluginPhase {
-        guard ActivityProbe.isRunning(bundleIDs: bundleIDs) else { return .unavailable }
+    func refresh() -> PluginReading {
+        guard ActivityProbe.isRunning(bundleIDs: bundleIDs) else { return PluginReading(phase: .unavailable) }
         let home = FileManager.default.homeDirectoryForCurrentUser
         let roots = [
             home.appendingPathComponent(".cursor/projects"),
@@ -19,8 +19,8 @@ final class CursorPlugin: IslandPlugin {
             if name.hasSuffix(".jsonl") { return url.path.contains("/agent-transcripts/") }
             return ["worker.lock", "restart.json", "owner.json", "log"].contains(name) || name.hasSuffix(".pid")
         }
-        if ActivityProbe.isRecent(newest) { return .busy }
-        return .idle
+        if ActivityProbe.isRecent(newest) { return PluginReading(phase: .busy) }
+        return PluginReading(phase: .idle)
     }
 
     func activate() {

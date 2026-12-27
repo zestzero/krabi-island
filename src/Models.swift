@@ -35,10 +35,23 @@ final class IslandModel {
         return .compact
     }
 
+    var featuredSource: FeaturedSource {
+        PluginStatusModel.shared.featured(
+            order: SettingsStore.shared.sourceOrder,
+            musicPlaying: MediaModel.shared.active && MediaModel.shared.playing
+        )
+    }
+
+    var featuredPlugin: PluginSnapshot? {
+        PluginStatusModel.shared.snapshot(for: featuredSource)
+    }
+
     var compactKind: CompactKind {
-        if MediaModel.shared.active && MediaModel.shared.playing { return .media }
-        if PluginStatusModel.shared.hasActivity { return .ai }
-        return .idle
+        switch featuredSource {
+        case .music: return .media
+        case .plugin: return .ai
+        case .none: return .idle
+        }
     }
 
     func wing(for kind: CompactKind) -> CGFloat {
@@ -52,10 +65,22 @@ final class IslandModel {
         MediaModel.shared.active ? 138 : 72
     }
 
-    var pluginListHeight: CGFloat { 86 }
+    var featuredCardHeight: CGFloat {
+        switch featuredSource {
+        case .plugin(let id) where id == "orca":
+            let snapshot = featuredPlugin
+            let sessions = CGFloat(min(snapshot?.sessions.count ?? 0, OrcaDetails.maxSessions))
+            let usage = CGFloat(min(snapshot?.usage.count ?? 0, 4))
+            return 78 + sessions * 22 + usage * 20
+        case .plugin:
+            return 78
+        case .music, .none:
+            return mediaCardHeight
+        }
+    }
 
     var expandedContentHeight: CGFloat {
-        mediaCardHeight + 10 + pluginListHeight
+        featuredCardHeight
     }
 
     var topInset: CGFloat { 0 }

@@ -13,6 +13,7 @@ struct IslandView: View {
     var body: some View {
         let model = IslandModel.shared
         let _ = PluginStatusModel.shared.snapshots
+        let _ = SettingsStore.shared.sourceOrder
         let mode = model.displayMode
         let size = model.targetSize
         let shape = IslandShape(flare: model.flare, radius: model.cornerRadius)
@@ -76,7 +77,7 @@ struct CompactContent: View {
                 Image(systemName: "music.note").font(.system(size: 11, weight: .semibold)).transition(pop)
             }
         case .ai:
-            AICompactIcon(snapshot: PluginStatusModel.shared.featured).transition(pop)
+            AICompactIcon(snapshot: IslandModel.shared.featuredPlugin).transition(pop)
         case .idle:
             EmptyView()
         }
@@ -148,16 +149,22 @@ struct ExpandedContent: View {
                 Color.clear.frame(height: g.barHeight)
                 IslandHeader().frame(height: 36)
             }
-            MediaCard()
-                .frame(height: model.mediaCardHeight)
+            featuredCard()
+                .frame(height: model.featuredCardHeight)
                 .padding(.top, Space.cardTop)
-            AIToolsList()
-                .frame(height: model.pluginListHeight)
-                .padding(.top, 10)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, model.cardInset + model.flare)
         .foregroundStyle(Ink.primary)
+    }
+
+    @ViewBuilder private func featuredCard() -> some View {
+        switch IslandModel.shared.featuredSource {
+        case .plugin:
+            FeaturedToolCard(snapshot: IslandModel.shared.featuredPlugin)
+        case .music, .none:
+            MediaCard()
+        }
     }
 }
 
@@ -165,7 +172,7 @@ struct IslandHeader: View {
     var body: some View {
         let model = IslandModel.shared
         HStack(spacing: 8) {
-            Text("Now Playing")
+            Text(IslandModel.shared.featuredPlugin?.displayName ?? "Now Playing")
                 .font(.system(size: 13, weight: .semibold))
             Spacer(minLength: 4)
             Button { withAnimation(Motion.snappy) { model.pinned.toggle() } } label: {

@@ -15,6 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         island = IslandController()
         MediaEngine.shared.start()
         PluginHost.shared.start()
+        _ = SettingsStore.shared
         setupStatusItem()
         hotKeys.install()
     }
@@ -49,49 +50,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             m.target = self
         }
         add("Show Island", #selector(showIsland))
-        menu.addItem(.separator())
-        for snapshot in PluginStatusModel.shared.snapshots.isEmpty
-            ? fallbackPluginMenu()
-            : PluginStatusModel.shared.snapshots {
-            let item = menu.addItem(withTitle: snapshot.displayName, action: #selector(togglePlugin(_:)), keyEquivalent: "")
-            item.target = self
-            item.representedObject = snapshot.id
-            item.state = PluginHost.shared.isEnabled(snapshot.id) ? .on : .off
-        }
+        add("Settings…", #selector(showSettings), ",")
         menu.addItem(.separator())
         add("Quit Krabi Island", #selector(quit), "q")
-        menu.delegate = self
         item.menu = menu
         statusItem = item
     }
 
-    private func fallbackPluginMenu() -> [PluginSnapshot] {
-        [
-            PluginSnapshot(id: "chatgpt", displayName: "ChatGPT", enabled: true, phase: .unknown, symbolName: "bubble.left.and.bubble.right", bundleIDs: [], updatedAt: Date()),
-            PluginSnapshot(id: "orca", displayName: "Orca", enabled: true, phase: .unknown, symbolName: "circle.hexagongrid", bundleIDs: [], updatedAt: Date()),
-            PluginSnapshot(id: "cursor", displayName: "Cursor", enabled: true, phase: .unknown, symbolName: "chevron.left.forwardslash.chevron.right", bundleIDs: [], updatedAt: Date()),
-        ]
-    }
-
     @objc func showIsland() { island?.show() }
+    @objc func showSettings() { SettingsController.shared.show() }
     @objc func quit() { NSApp.terminate(nil) }
     func toggleIsland() { island?.toggle() }
-
-    @objc func togglePlugin(_ sender: NSMenuItem) {
-        guard let id = sender.representedObject as? String else { return }
-        let enabled = !PluginHost.shared.isEnabled(id)
-        PluginHost.shared.setEnabled(id, enabled)
-        sender.state = enabled ? .on : .off
-    }
-}
-
-extension AppDelegate: NSMenuDelegate {
-    func menuNeedsUpdate(_ menu: NSMenu) {
-        for item in menu.items {
-            guard let id = item.representedObject as? String else { continue }
-            item.state = PluginHost.shared.isEnabled(id) ? .on : .off
-        }
-    }
 }
 
 final class HotKeys {
@@ -163,6 +132,12 @@ enum Debug {
             MediaEngine.shared.retry()
         case "/snapshot":
             if let path = q("path") { IslandController.shared?.snapshot(to: path) }
+        case "/settings":
+            SettingsController.shared.show()
+        case "/priority":
+            if let raw = q("order") {
+                SettingsStore.shared.setOrder(raw.split(separator: ",").map { String($0) })
+            }
         case "/expand":
             IslandController.shared?.expand(pinned: true)
         case "/collapse":
@@ -203,6 +178,8 @@ enum Debug {
         size=\(Int(model.targetSize.width))x\(Int(model.targetSize.height)) notch=\(model.geometry.hasNotch) bar=\(Int(model.geometry.barHeight)) base=\(Int(model.geometry.baseWidth))
         media active=\(media.active) playing=\(media.playing) title=\(media.title) artist=\(media.artist) duration=\(media.duration)
         compact=\(model.compactKind)
+        priority=\(SettingsStore.shared.sourceOrder.joined(separator: ","))
+        featured=\(model.featuredSource.debugName)
         \(plugins)
         """
         try? text.write(to: URL(fileURLWithPath: path), atomically: true, encoding: .utf8)

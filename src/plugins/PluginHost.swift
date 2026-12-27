@@ -13,10 +13,17 @@ final class PluginStatusModel {
         snapshots.contains { $0.enabled && $0.phase.isActive }
     }
 
-    var featured: PluginSnapshot? {
-        snapshots
-            .filter { $0.enabled && $0.phase.isActive }
-            .max { lhs, rhs in lhs.updatedAt < rhs.updatedAt }
+    func featured(order: [String], musicPlaying: Bool) -> FeaturedSource {
+        WinnerSelection.featured(
+            order: order,
+            musicPlaying: musicPlaying,
+            plugins: snapshots.map { (id: $0.id, enabled: $0.enabled, active: $0.phase.isActive) }
+        )
+    }
+
+    func snapshot(for featured: FeaturedSource) -> PluginSnapshot? {
+        guard case .plugin(let id) = featured else { return nil }
+        return snapshot(id: id)
     }
 
     func snapshot(id: String) -> PluginSnapshot? {
@@ -89,23 +96,39 @@ final class PluginHost: @unchecked Sendable {
         let now = Date()
         for plugin in plugins {
             let enabled = PluginEnablement.isEnabled(plugin.id)
-            let phase: PluginPhase
-            if let demo = demoPhases[plugin.id] {
-                phase = demo
-            } else if !enabled {
-                phase = .unavailable
+            var reading: PluginReading
+            if !enabled {
+                reading = PluginReading(phase: .unavailable)
+            } else if let demo = demoPhases[plugin.id] {
+                reading = plugin.refresh()
+                reading.phase = demo
+                if plugin.id == "orca", demo.isActive, reading.sessions.isEmpty {
+                    reading.sessions = [
+                        OrcaSessionInfo(id: "demo-session", kind: "chat", agent: "codex", state: "working", workspace: "priority", repo: "krabi-island")
+                    ]
+                    reading.runningCount = 1
+                }
+                if plugin.id == "orca", demo.isActive, reading.usage.isEmpty {
+                    reading.usage = [
+                        UsageSample(provider: "codex", window: "weekly", usedPercent: 42, resetDescription: "in 3d")
+                    ]
+                }
             } else {
-                phase = plugin.refresh()
+                reading = plugin.refresh()
             }
+            let phase = enabled ? reading.phase : .unavailable
             if enabled && phase.isActive { lastActiveAt[plugin.id] = now }
             next.append(PluginSnapshot(
                 id: plugin.id,
                 displayName: plugin.displayName,
                 enabled: enabled,
-                phase: enabled ? phase : .unavailable,
+                phase: phase,
                 symbolName: plugin.symbolName,
                 bundleIDs: plugin.bundleIDs,
-                updatedAt: lastActiveAt[plugin.id] ?? now
+                updatedAt: lastActiveAt[plugin.id] ?? now,
+                sessions: enabled ? reading.sessions : [],
+                usage: enabled ? reading.usage : [],
+                runningCount: enabled ? reading.runningCount : 0
             ))
         }
         let published = next

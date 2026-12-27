@@ -21,6 +21,13 @@ enum PluginPhase: String, Equatable {
     }
 }
 
+struct PluginReading: Equatable {
+    var phase: PluginPhase
+    var sessions: [OrcaSessionInfo] = []
+    var usage: [UsageSample] = []
+    var runningCount: Int = 0
+}
+
 struct PluginSnapshot: Equatable, Identifiable {
     var id: String
     var displayName: String
@@ -29,6 +36,9 @@ struct PluginSnapshot: Equatable, Identifiable {
     var symbolName: String
     var bundleIDs: [String]
     var updatedAt: Date
+    var sessions: [OrcaSessionInfo] = []
+    var usage: [UsageSample] = []
+    var runningCount: Int = 0
 
     var displayStatus: String {
         if !enabled { return "Off" }
@@ -41,7 +51,7 @@ protocol IslandPlugin: AnyObject {
     var displayName: String { get }
     var symbolName: String { get }
     var bundleIDs: [String] { get }
-    func refresh() -> PluginPhase
+    func refresh() -> PluginReading
     func activate()
 }
 
