@@ -50,6 +50,7 @@ Status plugins must not read prompts, replies, session titles, account emails, t
 
 - Build output under `build/`
 - Local investigation output under `work/`
+- Cursor hook state under `.cursor/hooks/state/`
 - Secrets, tokens, or personal account data
 - Reverse-engineering dumps outside the documented notes in `docs/`
 
