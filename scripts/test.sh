@@ -20,3 +20,9 @@ swiftc -swift-version 5 -module-name IslandPresentationTests \
   "$ROOT/src/IslandPresentation.swift" \
   "$ROOT/tests/IslandPresentationTests.swift"
 "$BUILD/IslandPresentationTests"
+swiftc -swift-version 5 -module-name AppActivationTests \
+  -target "${ARCH}-apple-macosx14.0" \
+  -o "$BUILD/AppActivationTests" \
+  "$ROOT/src/AppActivation.swift" \
+  "$ROOT/tests/AppActivationTests.swift"
+"$BUILD/AppActivationTests"

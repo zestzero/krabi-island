@@ -42,7 +42,7 @@ Open Settings from the menu-bar icon. Rank Music, ChatGPT, Orca, and Cursor, tur
 | `⌃⌥Space` | Toggles expand |
 | Menu bar icon | Show Island, Settings…, or Quit |
 
-The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock.
+The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock and the Cmd-Tab switcher.
 
 ## Build
 

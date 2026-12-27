@@ -11,7 +11,7 @@ The app SHALL provide a Settings window opened from the menu-bar item. The windo
 
 #### Scenario: Open Settings
 - **WHEN** the user chooses Settings from the menu-bar item
-- **THEN** the Settings window appears with the current source order and plugin statuses
+- **THEN** the Settings window appears with the current source order and plugin statuses, and the app stays a menu-bar accessory with no Dock icon or Cmd-Tab entry
 
 #### Scenario: Plugin status in Settings
 - **WHEN** Settings is open and a plugin's status changes

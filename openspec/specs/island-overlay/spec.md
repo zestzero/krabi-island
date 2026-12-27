@@ -12,6 +12,10 @@ The app SHALL run as a menu-bar accessory with no Dock icon and SHALL show a bor
 - **WHEN** the app finishes launching
 - **THEN** it uses accessory activation policy and the island overlay is visible at the top center of the notched screen when one exists, otherwise the main screen
 
+#### Scenario: Settings keeps accessory policy
+- **WHEN** Settings is open
+- **THEN** the app stays a menu-bar accessory with no Dock icon and does not appear in the Cmd-Tab switcher
+
 #### Scenario: Notch geometry
 - **WHEN** the chosen screen has a hardware notch
 - **THEN** the island sits flush with the top edge and is centered on the notch gap

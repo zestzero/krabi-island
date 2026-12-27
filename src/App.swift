@@ -11,7 +11,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppDelegate.shared = self
-        NSApp.setActivationPolicy(.accessory)
+        switch AppActivation.policy(settingsVisible: false) {
+        case .accessory:
+            NSApp.setActivationPolicy(.accessory)
+        case .regular:
+            NSApp.setActivationPolicy(.regular)
+        }
         island = IslandController()
         MediaEngine.shared.start()
         PluginHost.shared.start()
