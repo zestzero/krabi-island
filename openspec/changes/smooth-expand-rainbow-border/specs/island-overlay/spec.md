@@ -16,18 +16,3 @@ When the island expands or collapses, width, height, corner radius, shadow, and 
 #### Scenario: Reduce Motion uses a short fade
 - **WHEN** Reduce Motion is enabled and the island expands or collapses
 - **THEN** the island uses a short fade instead of the spring morph
-
-### Requirement: Expanded rainbow border
-While the island is expanded, it SHALL show a shining rainbow border that follows the island shape. The shine SHALL travel around that border. Compact and peek islands SHALL keep their current border. When Reduce Motion is enabled, the expanded island SHALL show a static rainbow border and SHALL NOT animate the shine.
-
-#### Scenario: Expanded island shows a shining rainbow border
-- **WHEN** the island is expanded and Reduce Motion is off
-- **THEN** a rainbow border is visible around the island and the shine travels around that border
-
-#### Scenario: Compact and peek keep the current border
-- **WHEN** the island is compact or peeking
-- **THEN** the island does not show the expanded rainbow border
-
-#### Scenario: Reduce Motion keeps a static rainbow border
-- **WHEN** the island is expanded and Reduce Motion is enabled
-- **THEN** the rainbow border is visible and the shine does not animate
