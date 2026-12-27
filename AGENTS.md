@@ -6,17 +6,17 @@
 - Wants README feature docs to use live screenshots captured from the actual notch.
 - Wants Conventional Commit messages that map to semver, plus unit tests and visual tests for validation.
 - Wants AI plugin status, enablement, and source ranking in a Settings window rather than on the menu bar or expanded island.
-- Wants Krabi Island to stay a menu-bar accessory with no Dock icon or Cmd-Tab entry, including while Settings is open.
+- Wants Railay Island to stay a menu-bar accessory with no Dock icon or Cmd-Tab entry, including while Settings is open.
 
 ## Learned Workspace Facts
 
-- Krabi Island is a macOS 14+ menu-bar accessory (`LSUIElement`) with bundle id `app.krabi.island`, built by `./scripts/build.sh` with `swiftc`. Settings stays on accessory policy so the app stays out of the Dock and Cmd-Tab.
+- Railay Island is a macOS 14+ menu-bar accessory (`LSUIElement`) with bundle id `app.railay.island`, built by `./scripts/build.sh` with `swiftc`. Settings stays on accessory policy so the app stays out of the Dock and Cmd-Tab.
 - The git repository root is this workspace; origin is `https://github.com/zestzero/krabi-island.git` and the default branch is `main`.
 - Now Playing uses the vendored BSD-3 `mediaremote-adapter` under `third_party/`; the first build compiles that helper with CMake.
 - The island presents compact, peek, and expanded states. The highest-ranked presentable source owns compact wings and the expanded card; default order is Music, ChatGPT, Orca, Cursor.
 - ChatGPT, Orca, and Cursor status plugins are built-in modules under `src/plugins/`; enablement persists in UserDefaults keys `plugin.<id>.enabled`, and ranking persists in `island.sourcePriority`.
 - OpenSpec main specs cover `island-overlay`, `now-playing`, `plugin-host`, `ai-tool-status`, and `settings`; completed changes are archived under `openspec/changes/archive/`.
 - Reverse-engineering artifacts stay under gitignored `work/`; local Cursor hook state under `.cursor/hooks/state/` is also gitignored.
-- The app exposes a `krabi` debug URL scheme for demo media, plugin phases, snapshots, state dumps, Settings, and source priority.
+- The app exposes a `railay` debug URL scheme for demo media, plugin phases, snapshots, state dumps, Settings, and source priority.
 - Current app version is `0.1.0` in `assets/Info.plist`. Recent commits use Conventional Commit subjects; earlier history used sentence-style subjects.
 - Unit tests live under `tests/` and run with `./scripts/test.sh`.

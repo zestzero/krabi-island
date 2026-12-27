@@ -1,8 +1,22 @@
-# Krabi Island
+<p align="center">
+  <img src="docs/brand/logo.png" alt="Railay Island logo" width="96" height="96">
+</p>
 
-A notch overlay for macOS. Krabi Island sits flush on the hardware notch, shows the highest-priority active source, peeks the current track when Music is winning, expands into that source’s card, and keeps ChatGPT, Orca, and Cursor status in Settings.
+# Railay Island
 
-![Compact Krabi Island sitting in a MacBook notch, with artwork on the left wing and a waveform on the right](docs/screenshots/hero-compact.png)
+Help shape a native island for the MacBook notch.
+
+<p align="center">
+  <img src="docs/brand/illustration.png" alt="Railay Island illustration of limestone cliffs, palms, beach, and a long-tail boat" width="480">
+</p>
+
+Railay Island is named for [Railay](https://en.wikipedia.org/wiki/Railay_Beach), the limestone peninsula in Krabi Province on Thailand’s Andaman coast. Cliffs cut it off from the mainland, so boats are the way in. Railay feels wild, social, and open. This island does too: a fun, natural home on the MacBook notch, ready for contributors, a party of tools, and new integrations.
+
+A notch overlay for macOS. Railay Island sits flush on the hardware notch, shows the highest-priority active source, peeks the current track when Music is winning, expands into that source’s card, and keeps ChatGPT, Orca, and Cursor status in Settings.
+
+Want to help shape it? Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+![Compact Railay Island sitting in a MacBook notch, with artwork on the left wing and a waveform on the right](docs/screenshots/hero-compact.png)
 
 ## Compact
 
@@ -49,7 +63,7 @@ The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock and
 ```bash
 ./scripts/build.sh
 ./scripts/test.sh
-open "build/Krabi Island.app"
+open "build/Railay Island.app"
 ```
 
 Requires macOS 14 or later, Xcode command-line tools, and CMake. The first build compiles the vendored helper into `third_party/mediaremote-adapter/build/`.

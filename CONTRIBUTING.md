@@ -1,6 +1,6 @@
-# Contributing to Krabi Island
+# Contributing to Railay Island
 
-Thanks for helping improve Krabi Island. This is a macOS 14+ menu-bar accessory built with `swiftc`. There is no Xcode project.
+Thanks for helping improve Railay Island. This is a macOS 14+ menu-bar accessory built with `swiftc`. There is no Xcode project.
 
 ## Setup
 
@@ -9,7 +9,7 @@ You need macOS 14 or later, Xcode command-line tools, and CMake.
 ```bash
 ./scripts/build.sh
 ./scripts/test.sh
-open "build/Krabi Island.app"
+open "build/Railay Island.app"
 ```
 
 The first build compiles the vendored Now Playing helper in `third_party/mediaremote-adapter/`.

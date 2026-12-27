@@ -47,7 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             image.isTemplate = true
             button.image = image
-            button.setAccessibilityLabel("Krabi Island")
+            button.setAccessibilityLabel("Railay Island")
         }
         let menu = NSMenu()
         func add(_ title: String, _ action: Selector, _ key: String = "") {
@@ -57,7 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         add("Show Island", #selector(showIsland))
         add("Settings…", #selector(showSettings), ",")
         menu.addItem(.separator())
-        add("Quit Krabi Island", #selector(quit), "q")
+        add("Quit Railay Island", #selector(quit), "q")
         item.menu = menu
         statusItem = item
     }
@@ -202,14 +202,14 @@ enum Debug {
         m.active = true
         m.playing = playing
         m.title = "Railay"
-        m.artist = "Krabi"
+        m.artist = "Railay"
         m.album = "Island"
         m.appName = "Music"
         m.duration = 214
         m.elapsedBase = 42
         m.stamp = Date()
         m.rate = playing ? 1 : 0
-        m.trackKey = "demo|Railay|Krabi"
+        m.trackKey = "demo|Railay|Railay"
         m.accent = Color(red: 0.36, green: 0.78, blue: 0.72)
     }
 }
