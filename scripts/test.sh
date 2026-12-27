@@ -26,3 +26,8 @@ swiftc -swift-version 5 -module-name AppActivationTests \
   "$ROOT/src/AppActivation.swift" \
   "$ROOT/tests/AppActivationTests.swift"
 "$BUILD/AppActivationTests"
+swiftc -parse-as-library -swift-version 5 -module-name IconPackagingTests \
+  -target "${ARCH}-apple-macosx14.0" \
+  -o "$BUILD/IconPackagingTests" \
+  "$ROOT/tests/IconPackagingTests.swift"
+"$BUILD/IconPackagingTests" "$ROOT"

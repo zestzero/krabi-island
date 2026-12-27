@@ -14,7 +14,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
                 backing: .buffered,
                 defer: false
             )
-            window.title = "Krabi Island Settings"
+            window.title = "Railay Island Settings"
             window.isReleasedWhenClosed = false
             window.delegate = self
             window.contentView = NSHostingView(rootView: SettingsView())

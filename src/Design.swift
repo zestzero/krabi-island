@@ -1,4 +1,4 @@
-// Krabi Island design: motion, ink, the notch shape, and the small controls
+// Railay Island design: motion, ink, the notch shape, and the small controls
 // the island shares. Independent reimplementation of recovered interaction
 // rules: grow with a little bounce, shrink without overshoot, Reduce Motion
 // becomes a short fade.

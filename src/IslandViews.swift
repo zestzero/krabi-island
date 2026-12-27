@@ -53,7 +53,7 @@ struct IslandView: View {
         .animation(anim, value: model.cornerRadius)
         .animation(Motion.pick(Motion.snappy), value: model.hovering)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Krabi Island")
+        .accessibilityLabel("Railay Island")
     }
 }
 

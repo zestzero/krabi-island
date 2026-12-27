@@ -35,7 +35,7 @@ final class PluginHost: @unchecked Sendable {
     static let shared = PluginHost()
 
     private let plugins: [IslandPlugin]
-    private let queue = DispatchQueue(label: "krabi.plugins", qos: .utility)
+    private let queue = DispatchQueue(label: "railay.plugins", qos: .utility)
     private var timer: DispatchSourceTimer?
     private var lastActiveAt: [String: Date] = [:]
     private var demoPhases: [String: PluginPhase] = [:]
@@ -104,7 +104,7 @@ final class PluginHost: @unchecked Sendable {
                 reading.phase = demo
                 if plugin.id == "orca", demo.isActive, reading.sessions.isEmpty {
                     reading.sessions = [
-                        OrcaSessionInfo(id: "demo-session", kind: "chat", agent: "codex", state: "working", workspace: "priority", repo: "krabi-island")
+                        OrcaSessionInfo(id: "demo-session", kind: "chat", agent: "codex", state: "working", workspace: "priority", repo: "railay-island")
                     ]
                     reading.runningCount = 1
                 }

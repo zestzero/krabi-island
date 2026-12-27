@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Build Krabi Island as a swiftc macOS accessory app.
+# Build Railay Island as a swiftc macOS accessory app.
 set -e
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 BUILD="$ROOT/build"
-APP="$BUILD/Krabi Island.app"
+APP="$BUILD/Railay Island.app"
 ADAPTER="$ROOT/third_party/mediaremote-adapter"
 
 echo "==> Cleaning"
@@ -49,14 +49,19 @@ if [ "${#SWIFT_FILES[@]}" -eq 0 ]; then
   echo "no Swift sources found under src/" >&2
   exit 1
 fi
-swiftc -O -swift-version 5 -module-name KrabiIsland \
+swiftc -O -swift-version 5 -module-name RailayIsland \
   -target "${ARCH}-apple-macosx14.0" \
-  -o "$APP/Contents/MacOS/KrabiIsland" "${SWIFT_FILES[@]}"
-strip -STx "$APP/Contents/MacOS/KrabiIsland" || true
+  -o "$APP/Contents/MacOS/RailayIsland" "${SWIFT_FILES[@]}"
+strip -STx "$APP/Contents/MacOS/RailayIsland" || true
 
 echo "==> Writing Info.plist"
 cp "$ROOT/assets/Info.plist" "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
+if [ ! -f "$ROOT/assets/AppIcon.icns" ]; then
+  echo "assets/AppIcon.icns is missing" >&2
+  exit 1
+fi
+cp "$ROOT/assets/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 echo "==> Ad-hoc signing"
 codesign --force --sign - --timestamp=none "$APP/Contents/Resources/MediaRemoteAdapter.framework"
