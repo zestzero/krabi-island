@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "transcripts": {
+    "05df585f-6992-4aa4-bbcd-cc6fbfc168fc/05df585f-6992-4aa4-bbcd-cc6fbfc168fc.jsonl": {
+      "mtimeMs": 1798307153700
+    },
+    "05df585f-6992-4aa4-bbcd-cc6fbfc168fc/subagents/9bb4a060-3e27-434d-9e85-55e52abbe8d7.jsonl": {
+      "mtimeMs": 1798347331534
+    },
+    "0aa16f1e-60a0-4433-ac7f-77c8212c7bc1/0aa16f1e-60a0-4433-ac7f-77c8212c7bc1.jsonl": {
+      "mtimeMs": 1798305351704
+    },
+    "3bce74bd-5d8a-404e-b4b1-047232db1b4c/3bce74bd-5d8a-404e-b4b1-047232db1b4c.jsonl": {
+      "mtimeMs": 1798306793862
+    },
+    "49a15f50-c98e-4901-868d-b8975dbc5a45/49a15f50-c98e-4901-868d-b8975dbc5a45.jsonl": {
+      "mtimeMs": 1798306443497
+    }
+  }
+}
