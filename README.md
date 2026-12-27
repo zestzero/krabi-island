@@ -42,7 +42,7 @@ Open Settings from the menu-bar icon. Rank Music, ChatGPT, Orca, and Cursor, tur
 | `⌃⌥Space` | Toggles expand |
 | Menu bar icon | Show Island, Settings…, or Quit |
 
-The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock.
+The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock and the Cmd-Tab switcher.
 
 ## Build
 
@@ -54,4 +54,4 @@ open "build/Krabi Island.app"
 
 Requires macOS 14 or later, Xcode command-line tools, and CMake. The first build compiles the vendored helper into `third_party/mediaremote-adapter/build/`.
 
-Now Playing uses the BSD-3 [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter). Investigation notes live in [`docs/reverse-engineering.md`](docs/reverse-engineering.md).
+Now Playing uses the BSD-3 [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter). Investigation notes live in [`docs/reverse-engineering.md`](docs/reverse-engineering.md). Contribution notes live in [`CONTRIBUTING.md`](CONTRIBUTING.md).

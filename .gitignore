@@ -5,3 +5,4 @@ work/
 *.app
 .DS_Store
 third_party/mediaremote-adapter/build/
+.cursor/hooks/state/

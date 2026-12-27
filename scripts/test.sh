@@ -14,3 +14,15 @@ swiftc -swift-version 5 -module-name PriorityTests \
   "$ROOT/src/plugins/PluginTypes.swift" \
   "$ROOT/tests/PriorityTests.swift"
 "$BUILD/PriorityTests"
+swiftc -swift-version 5 -module-name IslandPresentationTests \
+  -target "${ARCH}-apple-macosx14.0" \
+  -o "$BUILD/IslandPresentationTests" \
+  "$ROOT/src/IslandPresentation.swift" \
+  "$ROOT/tests/IslandPresentationTests.swift"
+"$BUILD/IslandPresentationTests"
+swiftc -swift-version 5 -module-name AppActivationTests \
+  -target "${ARCH}-apple-macosx14.0" \
+  -o "$BUILD/AppActivationTests" \
+  "$ROOT/src/AppActivation.swift" \
+  "$ROOT/tests/AppActivationTests.swift"
+"$BUILD/AppActivationTests"

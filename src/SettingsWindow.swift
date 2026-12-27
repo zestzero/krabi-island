@@ -21,7 +21,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
             window.center()
             self.window = window
         }
-        NSApp.setActivationPolicy(.regular)
+        applyActivationPolicy(settingsVisible: true)
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }
@@ -29,8 +29,17 @@ final class SettingsController: NSObject, NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         DispatchQueue.main.async {
             if NSApp.windows.allSatisfy({ !$0.isVisible || $0 is IslandPanel }) {
-                NSApp.setActivationPolicy(.accessory)
+                self.applyActivationPolicy(settingsVisible: false)
             }
+        }
+    }
+
+    private func applyActivationPolicy(settingsVisible: Bool) {
+        switch AppActivation.policy(settingsVisible: settingsVisible) {
+        case .accessory:
+            NSApp.setActivationPolicy(.accessory)
+        case .regular:
+            NSApp.setActivationPolicy(.regular)
         }
     }
 }

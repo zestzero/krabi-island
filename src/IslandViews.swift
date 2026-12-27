@@ -15,29 +15,42 @@ struct IslandView: View {
         let _ = PluginStatusModel.shared.snapshots
         let _ = SettingsStore.shared.sourceOrder
         let mode = model.displayMode
+        let chromeMode: IslandChromeMode = {
+            switch mode {
+            case .compact: return .compact
+            case .peek: return .peek
+            case .expanded: return .expanded
+            }
+        }()
+        let chrome = IslandPresentation.chrome(for: chromeMode)
         let size = model.targetSize
         let shape = IslandShape(flare: model.flare, radius: model.cornerRadius)
         let anim = Motion.pick(mode == .compact ? Motion.shrink : Motion.grow)
 
         ZStack(alignment: .top) {
-            switch mode {
-            case .compact: CompactContent().transition(.opacity)
-            case .peek: PeekContent().transition(.opacity)
-            case .expanded: ExpandedContent().transition(.opacity)
-            }
+            CompactContent()
+                .opacity(mode == .compact ? 1 : 0)
+                .allowsHitTesting(mode == .compact)
+            PeekContent()
+                .opacity(mode == .peek ? 1 : 0)
+                .allowsHitTesting(mode == .peek)
+            ExpandedContent()
+                .opacity(mode == .expanded ? 1 : 0)
+                .allowsHitTesting(mode == .expanded)
         }
         .frame(width: size.width, height: size.height, alignment: .top)
         .background { shape.fill(Color.black) }
         .clipShape(shape)
-        .overlay { shape.stroke(Color.white.opacity(mode == .compact ? 0 : 0.07), lineWidth: 0.5) }
-        .shadow(color: .black.opacity(mode == .compact ? 0 : 0.42), radius: mode == .compact ? 8 : 26,
-                y: mode == .compact ? 3 : 12)
+        .overlay { shape.stroke(Color.white.opacity(chrome.hairlineOpacity), lineWidth: 0.5) }
+        .compositingGroup()
+        .shadow(color: .black.opacity(chrome.shadowOpacity), radius: chrome.shadowRadius, y: chrome.shadowY)
         .scaleEffect(model.hovering && mode == .compact && !Motion.reduceMotion ? 1.06 : 1, anchor: .top)
         .padding(.top, model.topInset)
         .contentShape(shape)
         .onTapGesture { if mode != .expanded { IslandController.shared?.expand(pinned: true) } }
         .animation(anim, value: size)
         .animation(anim, value: mode)
+        .animation(anim, value: model.cornerRadius)
         .animation(Motion.pick(Motion.snappy), value: model.hovering)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Krabi Island")
