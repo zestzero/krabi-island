@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Decide the next Railay Island release version from tags and Conventional Commits.
+# Decide the next Phi Phi Island release version from tags and Conventional Commits.
 set -euo pipefail
 
-if [[ -n "${RAILAY_ROOT:-}" ]]; then
-  ROOT="$RAILAY_ROOT"
+if [[ -n "${PHIPHI_ROOT:-}" ]]; then
+  ROOT="$PHIPHI_ROOT"
 else
   ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fi

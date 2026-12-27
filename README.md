@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="docs/brand/logo.png" alt="Railay Island logo" width="96" height="96">
+  <img src="docs/brand/logo.png" alt="Phi Phi Island logo" width="96" height="96">
 </p>
 
-# Railay Island
+# Phi Phi Island
 
 Help shape a native island for the MacBook notch.
 
 <p align="center">
-  <img src="docs/brand/illustration.png" alt="Railay Island illustration of limestone cliffs, palms, beach, and a long-tail boat" width="480">
+  <img src="docs/brand/illustration.png" alt="Phi Phi Island illustration of limestone karsts ringing a turquoise lagoon, with boats on the Andaman Sea" width="480">
 </p>
 
-Railay Island is named for [Railay](https://en.wikipedia.org/wiki/Railay_Beach), the limestone peninsula in Krabi Province on Thailand’s Andaman coast. Cliffs cut it off from the mainland, so boats are the way in. Railay feels wild, social, and open. This island does too: a fun, natural home on the MacBook notch, ready for contributors, a party of tools, and new integrations.
+Phi Phi Island is named for [Phi Phi](https://en.wikipedia.org/wiki/Phi_Phi_Islands), the limestone islands in Krabi Province on Thailand’s Andaman coast. Steep karsts ring a turquoise lagoon, so boats are the way in. Phi Phi feels wild, social, and open. This island does too: a fun, natural home on the MacBook notch, ready for contributors, a party of tools, and new integrations.
 
-A notch overlay for macOS. Railay Island sits flush on the hardware notch, shows the highest-priority active source, peeks the current track when Music is winning, expands into that source’s card, and keeps ChatGPT, Orca, and Cursor status in Settings.
+A notch overlay for macOS. Phi Phi Island sits flush on the hardware notch, shows the highest-priority active source, peeks the current track when Music is winning, expands into that source’s card, and keeps ChatGPT, Orca, and Cursor status in Settings.
 
 Want to help shape it? Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-![Compact Railay Island sitting in a MacBook notch, with artwork on the left wing and a waveform on the right](docs/screenshots/hero-compact.png)
+![Compact Phi Phi Island sitting in a MacBook notch, with artwork on the left wing and a waveform on the right](docs/screenshots/hero-compact.png)
 
 ## Compact
 
@@ -60,9 +60,9 @@ The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock and
 
 ## Download
 
-Download the latest zip or DMG from [GitHub Releases](https://github.com/zestzero/railay-island/releases), then move `Railay Island.app` to Applications.
+Download the latest zip or DMG from [GitHub Releases](https://github.com/zestzero/railay-island/releases), then move `Phi Phi Island.app` to Applications.
 
-Railay Island needs an Apple Silicon Mac running macOS 14 or later. The app is ad-hoc signed, so the first launch is right-click, Open.
+Phi Phi Island needs an Apple Silicon Mac running macOS 14 or later. The app is ad-hoc signed, so the first launch is right-click, Open.
 
 ## Build
 
@@ -70,7 +70,7 @@ Railay Island needs an Apple Silicon Mac running macOS 14 or later. The app is a
 mise install
 mise run build
 mise run test
-open "build/Railay Island.app"
+open "build/Phi Phi Island.app"
 ```
 
 Requires macOS 14 or later, Xcode command-line tools, and [mise](https://mise.jdx.dev/). `mise install` provides CMake. The first build compiles the vendored helper into `third_party/mediaremote-adapter/build/`.

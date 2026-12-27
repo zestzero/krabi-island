@@ -2,7 +2,7 @@
 
 ## Why
 
-Users cannot download a Railay Island build today. Releases should come from GitHub automatically after `main` changes, without a local packaging step.
+Users cannot download a Phi Phi Island build today. Releases should come from GitHub automatically after `main` changes, without a local packaging step.
 
 ## What Changes
 

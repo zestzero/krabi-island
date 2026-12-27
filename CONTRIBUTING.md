@@ -1,6 +1,6 @@
-# Contributing to Railay Island
+# Contributing to Phi Phi Island
 
-Thanks for helping improve Railay Island. This is a macOS 14+ menu-bar accessory built with `swiftc`. There is no Xcode project.
+Thanks for helping improve Phi Phi Island. This is a macOS 14+ menu-bar accessory built with `swiftc`. There is no Xcode project.
 
 ## Setup
 
@@ -10,7 +10,7 @@ You need macOS 14 or later, Xcode command-line tools, and [mise](https://mise.jd
 mise install
 mise run build
 mise run test
-open "build/Railay Island.app"
+open "build/Phi Phi Island.app"
 ```
 
 The first build compiles the vendored Now Playing helper in `third_party/mediaremote-adapter/`.

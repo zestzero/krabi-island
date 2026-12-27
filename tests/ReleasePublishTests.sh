@@ -42,9 +42,9 @@ make_repo() {
     cp "$ROOT/scripts/release.sh" "$dir/scripts/release.sh"
   fi
   write_stub "$dir/scripts/test.sh" $'#!/bin/zsh\nexit 0\n'
-  write_stub "$dir/scripts/build.sh" $'#!/bin/zsh\nmkdir -p "build/Railay Island.app/Contents"\ncp assets/Info.plist "build/Railay Island.app/Contents/Info.plist"\n'
-  write_stub "$dir/scripts/package.sh" $'#!/bin/zsh\nmkdir -p build/dist\nprint zip > build/dist/Railay-Island-0.1.0-macos-arm64.zip\nprint dmg > build/dist/Railay-Island-0.1.0-macos-arm64.dmg\nprint sums > build/dist/SHA256SUMS\n'
-  write_stub "$dir/bin/gh" $'#!/bin/zsh\nif [[ "$1" == "auth" && "$2" == "status" ]]; then\n  exit 0\nfi\nif [[ "$1" == "release" && "$2" == "create" ]]; then\n  print -r -- "$@" >> "${RAILAY_GH_LOG:-/dev/null}"\n  exit 0\nfi\nexit 0\n'
+  write_stub "$dir/scripts/build.sh" $'#!/bin/zsh\nmkdir -p "build/Phi Phi Island.app/Contents"\ncp assets/Info.plist "build/Phi Phi Island.app/Contents/Info.plist"\n'
+  write_stub "$dir/scripts/package.sh" $'#!/bin/zsh\nmkdir -p build/dist\nprint zip > build/dist/Phi-Phi-Island-0.1.0-macos-arm64.zip\nprint dmg > build/dist/Phi-Phi-Island-0.1.0-macos-arm64.dmg\nprint sums > build/dist/SHA256SUMS\n'
+  write_stub "$dir/bin/gh" $'#!/bin/zsh\nif [[ "$1" == "auth" && "$2" == "status" ]]; then\n  exit 0\nfi\nif [[ "$1" == "release" && "$2" == "create" ]]; then\n  print -r -- "$@" >> "${PHIPHI_GH_LOG:-/dev/null}"\n  exit 0\nfi\nexit 0\n'
   write_stub "$dir/bin/cmake" $'#!/bin/zsh\nexit 0\n'
   print "seed" > "$dir/README.md"
   git -C "$dir" add -A
@@ -57,7 +57,7 @@ make_repo() {
 
 run_release() {
   local dir="$1"
-  RAILAY_ROOT="$dir" PATH="$dir/bin:$PATH" "$dir/scripts/release.sh"
+  PHIPHI_ROOT="$dir" PATH="$dir/bin:$PATH" "$dir/scripts/release.sh"
 }
 
 plist_version() {
@@ -93,7 +93,7 @@ test_existing_tag_is_refused() {
   git -C "$dir" add scripts/next-version.sh
   git -C "$dir" commit -q -m "test: stub next version"
   git -C "$dir" push -q origin main
-  git -C "$dir" tag -a v0.1.0 -m "Railay Island 0.1.0"
+  git -C "$dir" tag -a v0.1.0 -m "Phi Phi Island 0.1.0"
   git -C "$dir" push -q origin v0.1.0
   exit_code=0
   run_release "$dir" >/dev/null 2>&1 || exit_code=$?
@@ -107,7 +107,7 @@ test_existing_tag_is_refused() {
 test_failed_package_restores_plist() {
   local dir exit_code
   dir="$(make_repo)"
-  git -C "$dir" tag -a v0.1.0 -m "Railay Island 0.1.0"
+  git -C "$dir" tag -a v0.1.0 -m "Phi Phi Island 0.1.0"
   git -C "$dir" push -q origin v0.1.0
   print "docs" > "$dir/NOTES"
   git -C "$dir" add NOTES

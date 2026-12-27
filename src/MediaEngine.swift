@@ -16,7 +16,7 @@ final class MediaEngine: @unchecked Sendable {
     private var seekWork: DispatchWorkItem?
     private var scriptPath: String?
     private var fwPath: String?
-    private let queue = DispatchQueue(label: "railay.media", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "phiphi.media", qos: .userInitiated)
     private var buffer = Data()
     private var payload: [String: Any] = [:]
     private var lastArtworkHash = 0
@@ -27,7 +27,7 @@ final class MediaEngine: @unchecked Sendable {
     private var iconCache: [String: (String, NSImage?)] = [:]
 
     func start() {
-        let dir = ProcessInfo.processInfo.environment["RAILAY_ADAPTER_DIR"] ?? Bundle.main.resourceURL?.path
+        let dir = ProcessInfo.processInfo.environment["PHIPHI_ADAPTER_DIR"] ?? Bundle.main.resourceURL?.path
         if let dir {
             let script = dir + "/mediaremote-adapter.pl"
             let fw = dir + "/MediaRemoteAdapter.framework"
@@ -37,7 +37,7 @@ final class MediaEngine: @unchecked Sendable {
             }
         }
         guard scriptPath != nil else {
-            Task { @MainActor in MediaModel.shared.error = "The media helper is missing. Rebuild Railay Island." }
+            Task { @MainActor in MediaModel.shared.error = "The media helper is missing. Rebuild Phi Phi Island." }
             return
         }
         queue.async { self.clearAbandonedHelpers(); self.startStream(); self.refresh() }

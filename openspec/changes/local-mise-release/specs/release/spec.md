@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Publishes downloadable Apple Silicon Railay Island builds from a maintainer Mac through mise tasks and GitHub Releases.
+Publishes downloadable Apple Silicon Phi Phi Island builds from a maintainer Mac through mise tasks and GitHub Releases.
 
 ## ADDED Requirements
 
 ### Requirement: GitHub Actions do not publish
-The repository SHALL NOT use GitHub Actions to test, build, or publish Railay Island. A pull request update or a merge to `main` SHALL NOT start a Mac runner job and SHALL NOT create a GitHub Release.
+The repository SHALL NOT use GitHub Actions to test, build, or publish Phi Phi Island. A pull request update or a merge to `main` SHALL NOT start a Mac runner job and SHALL NOT create a GitHub Release.
 
 #### Scenario: Pull request does not start CI
 - **WHEN** a pull request is opened or updated
@@ -22,7 +22,7 @@ The repository SHALL provide mise tasks that install the pinned `cmake` and `gh`
 
 #### Scenario: Maintainer builds with mise
 - **WHEN** a maintainer runs `mise install` and `mise run build` on an Apple Silicon Mac with Xcode command-line tools
-- **THEN** Railay Island builds without requiring a separately installed CMake
+- **THEN** Phi Phi Island builds without requiring a separately installed CMake
 
 #### Scenario: Direct scripts still work
 - **WHEN** a contributor runs `./scripts/build.sh` or `./scripts/test.sh` and `cmake` is already on `PATH`
@@ -33,11 +33,11 @@ A maintainer SHALL publish by running the local release task on `main`. The firs
 
 #### Scenario: First local publish
 - **WHEN** a maintainer runs the local release task on `main` and no `vX.Y.Z` tag exists
-- **THEN** GitHub Release `Railay Island 0.1.0` is published from the current app version without a version bump
+- **THEN** GitHub Release `Phi Phi Island 0.1.0` is published from the current app version without a version bump
 
 #### Scenario: Later local publish
 - **WHEN** a maintainer runs the local release task on `main` after `v0.1.0` exists
-- **THEN** the version is bumped, `main` receives `chore: release X.Y.Z`, and GitHub Release `Railay Island X.Y.Z` is published
+- **THEN** the version is bumped, `main` receives `chore: release X.Y.Z`, and GitHub Release `Phi Phi Island X.Y.Z` is published
 
 #### Scenario: Failed package publishes nothing
 - **WHEN** the local release task fails during test, build, or packaging
@@ -66,7 +66,7 @@ The local release task SHALL refuse to publish unless the machine is Apple Silic
 - **THEN** the task exits without creating another GitHub Release
 
 ### Requirement: Downloadable Apple Silicon artifacts
-Each GitHub Release SHALL include `Railay-Island-<version>-macos-arm64.zip`, `Railay-Island-<version>-macos-arm64.dmg`, and `SHA256SUMS`. The packaged app SHALL be arm64, ad-hoc signed, and require macOS 14 or later.
+Each GitHub Release SHALL include `Phi-Phi-Island-<version>-macos-arm64.zip`, `Phi-Phi-Island-<version>-macos-arm64.dmg`, and `SHA256SUMS`. The packaged app SHALL be arm64, ad-hoc signed, and require macOS 14 or later.
 
 #### Scenario: Release assets
 - **WHEN** a release is published

@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Build Railay Island as a swiftc macOS accessory app.
+# Build Phi Phi Island as a swiftc macOS accessory app.
 set -e
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 BUILD="$ROOT/build"
-APP="$BUILD/Railay Island.app"
+APP="$BUILD/Phi Phi Island.app"
 ADAPTER="$ROOT/third_party/mediaremote-adapter"
 
 echo "==> Cleaning"
@@ -49,10 +49,10 @@ if [ "${#SWIFT_FILES[@]}" -eq 0 ]; then
   echo "no Swift sources found under src/" >&2
   exit 1
 fi
-swiftc -O -swift-version 5 -module-name RailayIsland \
+swiftc -O -swift-version 5 -module-name PhiPhiIsland \
   -target "${ARCH}-apple-macosx14.0" \
-  -o "$APP/Contents/MacOS/RailayIsland" "${SWIFT_FILES[@]}"
-strip -STx "$APP/Contents/MacOS/RailayIsland" || true
+  -o "$APP/Contents/MacOS/PhiPhiIsland" "${SWIFT_FILES[@]}"
+strip -STx "$APP/Contents/MacOS/PhiPhiIsland" || true
 
 echo "==> Writing Info.plist"
 cp "$ROOT/assets/Info.plist" "$APP/Contents/Info.plist"

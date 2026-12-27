@@ -2,7 +2,7 @@
 
 ## Why
 
-Users still cannot download a Railay Island build. Hosted Mac runners are unavailable, so GitHub Actions cannot test, build, or publish this macOS app.
+Users still cannot download a Phi Phi Island build. Hosted Mac runners are unavailable, so GitHub Actions cannot test, build, or publish this macOS app.
 
 ## What Changes
 

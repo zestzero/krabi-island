@@ -3,7 +3,7 @@ cmake = "3.31.6"
 gh = "2.108.0"
 
 [tasks.build]
-description = "Build Railay Island.app"
+description = "Build Phi Phi Island.app"
 run = "./scripts/build.sh"
 
 [tasks.test]

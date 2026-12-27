@@ -1,4 +1,4 @@
-// Railay Island — notch overlay and Now Playing for macOS.
+// Phi Phi Island — notch overlay and Now Playing for macOS.
 // Built with swiftc (see scripts/build.sh). No Xcode project.
 
 import AppKit
