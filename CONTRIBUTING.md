@@ -1,0 +1,58 @@
+# Contributing to Krabi Island
+
+Thanks for helping improve Krabi Island. This is a macOS 14+ menu-bar accessory built with `swiftc`. There is no Xcode project.
+
+## Setup
+
+You need macOS 14 or later, Xcode command-line tools, and CMake.
+
+```bash
+./scripts/build.sh
+./scripts/test.sh
+open "build/Krabi Island.app"
+```
+
+The first build compiles the vendored Now Playing helper in `third_party/mediaremote-adapter/`.
+
+## Workflow
+
+1. Branch from `main`. Prefer names like `fix/short-description` or `feat/short-description`.
+2. Plan behavior changes with OpenSpec before coding. Keep `openspec/specs/` as the source of truth for shipped behavior.
+3. Keep the change focused. Do not mix unrelated refactors into a feature or fix.
+4. Validate with unit tests and a live check of the island.
+5. Open a pull request against `main`.
+
+## Commits
+
+Use Conventional Commits that map to semver:
+
+- `fix:` for a bug fix
+- `feat:` for a new feature
+- `docs:` for documentation only
+- `test:` for tests only
+- `chore:` for tooling or maintenance
+- `refactor:` for behavior-preserving code changes
+
+Example: `fix: morph island size, shadow, and content together`
+
+## Tests
+
+- Add or update unit tests under `tests/` for extracted logic.
+- Run `./scripts/test.sh` before opening a pull request.
+- For island UI changes, check compact, peek, and expanded on a live notch when one is available.
+- README feature images must be live screenshots captured from the actual notch.
+
+## Privacy
+
+Status plugins must not read prompts, replies, session titles, account emails, tokens, Keychain items, or conversation stores. Orca featured details may use session workspace, repo, agent kind, session state, and usage percentages.
+
+## What not to commit
+
+- Build output under `build/`
+- Local investigation output under `work/`
+- Secrets, tokens, or personal account data
+- Reverse-engineering dumps outside the documented notes in `docs/`
+
+## Pull requests
+
+Describe the user-visible change, how you tested it, and any OpenSpec change still waiting to be archived. Keep the diff reviewable.

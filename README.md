@@ -54,4 +54,4 @@ open "build/Krabi Island.app"
 
 Requires macOS 14 or later, Xcode command-line tools, and CMake. The first build compiles the vendored helper into `third_party/mediaremote-adapter/build/`.
 
-Now Playing uses the BSD-3 [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter). Investigation notes live in [`docs/reverse-engineering.md`](docs/reverse-engineering.md).
+Now Playing uses the BSD-3 [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter). Investigation notes live in [`docs/reverse-engineering.md`](docs/reverse-engineering.md). Contribution notes live in [`CONTRIBUTING.md`](CONTRIBUTING.md).
