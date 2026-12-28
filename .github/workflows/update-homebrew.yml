@@ -1,0 +1,63 @@
+name: Update Homebrew cask
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew-tap:
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='${{ github.event.release.tag_name }}'
+          gh release download "$tag" --repo '${{ github.repository }}' --pattern SHA256SUMS --dir "$RUNNER_TEMP"
+
+      - name: Resolve version and checksum
+        id: meta
+        run: |
+          chmod +x scripts/homebrew-zip-checksum.sh scripts/update-homebrew-cask.sh
+          tag='${{ github.event.release.tag_name }}'
+          version="${tag#v}"
+          sha256="$(./scripts/homebrew-zip-checksum.sh "$RUNNER_TEMP/SHA256SUMS" "$version")"
+          {
+            echo "version=$version"
+            echo "sha256=$sha256"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout homebrew-tap
+        uses: actions/checkout@v4
+        with:
+          repository: zestzero/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: homebrew-tap
+
+      - name: Update cask
+        run: |
+          ./scripts/update-homebrew-cask.sh \
+            homebrew-tap/Casks/phi-phi-island.rb \
+            '${{ steps.meta.outputs.version }}' \
+            '${{ steps.meta.outputs.sha256 }}'
+
+      - name: Commit and push
+        working-directory: homebrew-tap
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/phi-phi-island.rb
+          if git diff --staged --quiet; then
+            echo "Cask already up to date"
+            exit 0
+          fi
+          git commit -m "chore(cask): bump phi-phi-island to ${VERSION}"
+          git push origin HEAD:main
