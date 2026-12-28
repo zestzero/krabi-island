@@ -15,39 +15,54 @@ struct AICompactIcon: View {
 }
 
 struct ActivityPulse: View {
-    var active: Bool
+    var phase: PluginPhase
     var color: Color
-    @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(spacing: 2) {
-            ForEach(0..<3, id: \.self) { index in
-                Capsule()
-                    .fill(color.opacity(active ? (on ? 1 : 0.35) : 0.35))
-                    .frame(width: 3, height: on && active ? 11 : 6)
-                    .animation(
-                        Motion.reduceMotion || !active
-                            ? nil
-                            : .easeInOut(duration: 0.45).repeatForever().delay(Double(index) * 0.12),
-                        value: on
-                    )
+        let active = phase == .busy
+        let pulsing = active && !reduceMotion
+        Capsules(color: color, active: active, pulsing: pulsing)
+            .id(pulsing)
+            .accessibilityLabel(phase.label)
+    }
+
+    private struct Capsules: View {
+        var color: Color
+        var active: Bool
+        var pulsing: Bool
+        @State private var on = false
+
+        var body: some View {
+            let emphasized = active && (!pulsing || on)
+            HStack(spacing: 2) {
+                ForEach(0..<3, id: \.self) { index in
+                    Capsule()
+                        .fill(color.opacity(emphasized ? 1 : 0.35))
+                        .frame(width: 3, height: emphasized ? 11 : 6)
+                        .animation(
+                            pulsing
+                                ? .easeInOut(duration: 0.45).repeatForever().delay(Double(index) * 0.12)
+                                : nil,
+                            value: on
+                        )
+                }
             }
+            .onAppear { on = pulsing }
         }
-        .onAppear { on = active }
-        .onChange(of: active) { _, value in on = value }
-        .accessibilityLabel(active ? "Busy" : "Idle")
     }
 }
 
 struct FeaturedToolCard: View {
     var snapshot: PluginSnapshot?
+    var onActivate: (String) -> Void
 
     var body: some View {
         let snapshot = snapshot
         VStack(alignment: .leading, spacing: 8) {
             Button {
                 if let snapshot, snapshot.enabled && snapshot.phase != .unavailable {
-                    PluginHost.shared.activate(snapshot.id)
+                    onActivate(snapshot.id)
                 }
             } label: {
                 HStack(spacing: 12) {
@@ -56,7 +71,7 @@ struct FeaturedToolCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(snapshot?.displayName ?? "AI Tool")
                             .font(.system(size: 15, weight: .semibold))
-                        Text(detailLine(snapshot))
+                        Text(FeaturedToolCardPresentation.detailLine(snapshot))
                             .font(.system(size: 12))
                             .foregroundStyle(Ink.secondary)
                             .lineLimit(1)
@@ -64,7 +79,7 @@ struct FeaturedToolCard: View {
                     Spacer(minLength: 8)
                     Text(snapshot?.displayStatus ?? "Unknown")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(statusColor(snapshot))
+                        .foregroundStyle(FeaturedToolCardPresentation.statusColor(snapshot))
                 }
                 .contentShape(Rectangle())
             }
@@ -74,9 +89,7 @@ struct FeaturedToolCard: View {
                 if let sessions = snapshot?.sessions, !sessions.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         ForEach(sessions) { session in
-                            Button {
-                                PluginHost.shared.activate("orca")
-                            } label: {
+                            Button { onActivate("orca") } label: {
                                 Text(session.summary)
                                     .font(.system(size: 11, weight: .medium))
                                     .foregroundStyle(Ink.secondary)
@@ -118,24 +131,5 @@ struct FeaturedToolCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func detailLine(_ snapshot: PluginSnapshot?) -> String {
-        guard let snapshot else { return "No status" }
-        if snapshot.id == "orca", snapshot.runningCount > 0 {
-            return snapshot.runningCount == 1 ? "1 running session" : "\(snapshot.runningCount) running sessions"
-        }
-        return snapshot.phase == .unavailable ? "Not running" : "Watching local activity"
-    }
-
-    private func statusColor(_ snapshot: PluginSnapshot?) -> Color {
-        guard let snapshot, snapshot.enabled else { return Ink.quaternary }
-        switch snapshot.phase {
-        case .busy: return Color.white
-        case .waiting: return Color(red: 1, green: 0.78, blue: 0.35)
-        case .idle: return Ink.secondary
-        case .unknown: return Ink.tertiary
-        case .unavailable: return Ink.quaternary
-        }
     }
 }

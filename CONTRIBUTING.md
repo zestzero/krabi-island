@@ -66,6 +66,24 @@ mise run release
 
 `mise run release` bumps the version from Conventional Commit subjects when needed, tags `vX.Y.Z`, and attaches a zip, a DMG, and checksums to the GitHub Release. Keep Conventional Commit subjects so the bump type is correct: `feat:` is minor, `feat!:` or `BREAKING CHANGE` is major, and every other commit is patch. Merges to `main` do not publish by themselves.
 
+### Homebrew
+
+Publishing a stable GitHub Release with `mise run release` runs the [**Update Homebrew cask**](.github/workflows/update-homebrew.yml) workflow. It downloads the release `SHA256SUMS`, bumps `version` and `sha256` in the [Phi Phi Island cask](https://github.com/zestzero/homebrew-tap/blob/main/Casks/phi-phi-island.rb), and pushes to `zestzero/homebrew-tap` `main`. Draft and prerelease publishes are skipped.
+
+**Repository setup:** add secret `HOMEBREW_TAP_TOKEN` — a fine-grained PAT with `contents: write` on `zestzero/homebrew-tap`. Without it, the workflow cannot push the cask bump.
+
+**Manual fallback** if the workflow fails (do not republish the GitHub release):
+
+```bash
+gh release download vX.Y.Z --pattern SHA256SUMS --dir /tmp/phiphi-release
+tag=vX.Y.Z
+version="${tag#v}"
+sha256="$(./scripts/homebrew-zip-checksum.sh /tmp/phiphi-release/SHA256SUMS "$version")"
+./scripts/update-homebrew-cask.sh /path/to/homebrew-tap/Casks/phi-phi-island.rb "$version" "$sha256"
+```
+
+Then verify in the tap checkout with `brew fetch --cask zestzero/tap/phi-phi-island`, `brew audit --cask zestzero/tap/phi-phi-island`, commit, and push.
+
 ## Pull requests
 
 Describe the user-visible change, how you tested it, and any OpenSpec change still waiting to be archived. Keep the diff reviewable.

@@ -1,7 +1,18 @@
 import AppKit
 import SwiftUI
 
+struct MediaCardActions {
+    var onToggle: () -> Void = {}
+    var onPrevious: () -> Void = {}
+    var onNext: () -> Void = {}
+    var onReconnect: () -> Void = {}
+    var onScrub: (Double) -> Void = { _ in }
+    var onOpenApp: () -> Void = {}
+}
+
 struct MediaCard: View {
+    var actions: MediaCardActions
+
     var body: some View {
         let media = MediaModel.shared
         if !media.active {
@@ -21,7 +32,7 @@ struct MediaCard: View {
                     }
                     Spacer()
                     if media.error != nil {
-                        Button("Reconnect") { MediaEngine.shared.retry() }
+                        Button("Reconnect") { actions.onReconnect() }
                             .buttonStyle(.plain)
                             .font(.system(size: 12, weight: .semibold))
                     }
@@ -31,7 +42,7 @@ struct MediaCard: View {
         } else {
             VStack(spacing: 12) {
                 HStack(alignment: .center, spacing: 14) {
-                    Button { media.openApp() } label: {
+                    Button { actions.onOpenApp() } label: {
                         ArtworkView(image: media.artwork, appIcon: media.appIcon, size: 60, radius: 13,
                                     badge: !media.artworkIsIcon, glow: !media.artworkIsIcon)
                     }
@@ -56,23 +67,25 @@ struct MediaCard: View {
                         .frame(width: 20, height: 16)
                         .opacity(media.playing ? 1 : 0.45)
                 }
-                ScrubberRow()
-                TransportRow()
+                ScrubberRow(onScrub: actions.onScrub)
+                TransportRow(actions: actions)
             }
         }
     }
 }
 
 private struct TransportRow: View {
+    var actions: MediaCardActions
+
     var body: some View {
         let media = MediaModel.shared
         HStack(spacing: 14) {
-            Button { MediaEngine.shared.previous() } label: {
+            Button { actions.onPrevious() } label: {
                 Image(systemName: "backward.fill").font(.system(size: 16, weight: .semibold))
             }
             .buttonStyle(IconButtonStyle(size: 34)).disabled(!media.canSkip)
             .accessibilityLabel("Previous")
-            Button { MediaEngine.shared.toggle() } label: {
+            Button { actions.onToggle() } label: {
                 Image(systemName: media.playing ? "pause.fill" : "play.fill")
                     .font(.system(size: 23, weight: .semibold))
                     .contentTransition(.symbolEffect(.replace.offUp))
@@ -80,7 +93,7 @@ private struct TransportRow: View {
             .buttonStyle(IconButtonStyle(size: 38))
             .keyboardShortcut(.space, modifiers: [])
             .accessibilityLabel(media.playing ? "Pause" : "Play")
-            Button { MediaEngine.shared.next() } label: {
+            Button { actions.onNext() } label: {
                 Image(systemName: "forward.fill").font(.system(size: 16, weight: .semibold))
             }
             .buttonStyle(IconButtonStyle(size: 34)).disabled(!media.canSkip)
@@ -92,18 +105,20 @@ private struct TransportRow: View {
 }
 
 private struct ScrubberRow: View {
+    var onScrub: (Double) -> Void
     @State private var scrubbing: Double?
+
     var body: some View {
         let media = MediaModel.shared
         if media.duration > 0 {
             let elapsed = scrubbing ?? media.elapsed(at: Ticker.shared.now)
             HStack(spacing: 10) {
-                Text(clock(elapsed)).frame(width: 38, alignment: .leading)
+                Text(MediaCardClock.format(elapsed)).frame(width: 38, alignment: .leading)
                 CapsuleSlider(value: elapsed / max(1, media.duration), tint: .white, label: "Playback position",
                               onChange: { scrubbing = $0 * media.duration },
-                              onCommit: { media.scrub(to: $0 * media.duration); scrubbing = nil })
+                              onCommit: { onScrub($0 * media.duration); scrubbing = nil })
                     .animation(scrubbing == nil ? .linear(duration: 0.5) : nil, value: elapsed)
-                Text("−" + clock(media.duration - elapsed)).frame(width: 42, alignment: .trailing)
+                Text("−" + MediaCardClock.format(media.duration - elapsed)).frame(width: 42, alignment: .trailing)
             }
             .font(.system(size: 11, weight: .medium)).monospacedDigit().foregroundStyle(Ink.tertiary)
             .onAppear { Ticker.shared.acquire() }
@@ -118,7 +133,9 @@ private struct ScrubberRow: View {
     }
 }
 
-private func clock(_ seconds: Double) -> String {
-    let s = max(0, Int(seconds.rounded()))
-    return String(format: "%d:%02d", s / 60, s % 60)
+enum MediaCardClock {
+    static func format(_ seconds: Double) -> String {
+        let s = max(0, Int(seconds.rounded()))
+        return String(format: "%d:%02d", s / 60, s % 60)
+    }
 }
