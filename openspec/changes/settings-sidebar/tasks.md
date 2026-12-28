@@ -17,9 +17,9 @@ Implementation is phased. Complete each phase before starting the next unless yo
 
 ## 3. Phase 3 — About and Appearance
 
-- [ ] 3.1 Implement About detail: app blurb, repository link, and feedback action opening GitHub issues via the default browser
-- [ ] 3.2 Implement Appearance detail: placeholder copy only (no new preferences)
-- [ ] 3.3 Manually verify About links open the correct URLs on macOS
+- [x] 3.1 Implement About detail: app blurb, repository link, and feedback action opening GitHub issues via the default browser
+- [x] 3.2 Implement Appearance detail: placeholder copy only (no new preferences)
+- [x] 3.3 Manually verify About links open the correct URLs on macOS
 
 ## 4. Phase 4 — Documentation and visual validation
 
