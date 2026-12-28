@@ -46,6 +46,159 @@
       "-sdk",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
       "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Design.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Design.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Island.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Island.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/IslandPresentation.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/IslandPresentation.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaEngine.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaEngine.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaImage.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaImage.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Models.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Models.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/OrcaDetails.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/OrcaDetails.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SettingsWindow.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SettingsWindow.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
+      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SourcePriority.swift"
+    ],
+    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SourcePriority.swift"
+  },
+  {
+    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
+    "arguments": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-module-name",
+      "PhiPhiIsland",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+      "-c",
       "/Users/zestzero/Documents/work-dir/phi-phi-island/src/components/AIStatusViews.swift"
     ],
     "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/components/AIStatusViews.swift"
@@ -199,128 +352,9 @@
       "-sdk",
       "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
       "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Design.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Design.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Island.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Island.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/IslandPresentation.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/IslandPresentation.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
       "/Users/zestzero/Documents/work-dir/phi-phi-island/src/main.swift"
     ],
     "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/main.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaEngine.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaEngine.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaImage.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/MediaImage.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Models.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/Models.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/OrcaDetails.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/OrcaDetails.swift"
   },
   {
     "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
@@ -423,39 +457,5 @@
       "/Users/zestzero/Documents/work-dir/phi-phi-island/src/plugins/PluginTypes.swift"
     ],
     "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/plugins/PluginTypes.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SettingsWindow.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SettingsWindow.swift"
-  },
-  {
-    "directory": "/Users/zestzero/Documents/work-dir/phi-phi-island",
-    "arguments": [
-      "swiftc",
-      "-swift-version",
-      "5",
-      "-module-name",
-      "PhiPhiIsland",
-      "-target",
-      "arm64-apple-macosx14.0",
-      "-sdk",
-      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
-      "-c",
-      "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SourcePriority.swift"
-    ],
-    "file": "/Users/zestzero/Documents/work-dir/phi-phi-island/src/SourcePriority.swift"
   }
 ]
