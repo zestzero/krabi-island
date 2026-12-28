@@ -58,11 +58,23 @@ Open Settings from the menu-bar icon. Rank Music, ChatGPT, Orca, and Cursor, tur
 
 The app is a menu-bar accessory (`LSUIElement`), so it stays out of the Dock and the Cmd-Tab switcher.
 
-## Download
+## Install
+
+Phi Phi Island requires an Apple Silicon Mac running macOS 14 or later.
+
+### Homebrew
+
+```bash
+brew install --cask zestzero/tap/phi-phi-island
+```
+
+### Manual download
 
 Download the latest zip or DMG from [GitHub Releases](https://github.com/zestzero/phi-phi-island/releases), then move `Phi Phi Island.app` to Applications.
 
-Phi Phi Island needs an Apple Silicon Mac running macOS 14 or later. The app is ad-hoc signed, so the first launch is right-click, Open.
+### First launch
+
+Open Phi Phi Island from Applications. The app is not notarized. If macOS blocks it and you trust the download, click **Done**, then go to **System Settings → Privacy & Security → Open Anyway** and confirm.
 
 ## Build
 
