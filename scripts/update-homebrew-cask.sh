@@ -1,9 +1,9 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Bump version and sha256 in the Phi Phi Island Homebrew cask.
 set -euo pipefail
 
 die() {
-  print -u2 "$1"
+  echo "$1" >&2
   exit 1
 }
 
@@ -18,8 +18,8 @@ version="$2"
 sha256="$3"
 
 [[ -f "$cask" ]] || die "cask file not found: $cask"
-[[ "$version" =~ '^[0-9]+\.[0-9]+\.[0-9]+([-.+][[:alnum:].]+)?$' ]] || die "invalid version: $version"
-[[ "$sha256" =~ '^[0-9a-f]{64}$' ]] || die "invalid sha256: $sha256"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.+][[:alnum:].]+)?$ ]] || die "invalid version: $version"
+[[ "$sha256" =~ ^[0-9a-f]{64}$ ]] || die "invalid sha256: $sha256"
 
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT

@@ -1,9 +1,9 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Print the SHA256 for Phi-Phi-Island-<version>-macos-arm64.zip from a SHA256SUMS file.
 set -euo pipefail
 
 die() {
-  print -u2 "$1"
+  echo "$1" >&2
   exit 1
 }
 
@@ -17,4 +17,4 @@ zip="Phi-Phi-Island-${version}-macos-arm64.zip"
 
 checksum="$(awk -v zip="$zip" '$2 == zip { print $1; exit }' "$sums")"
 [[ -n "$checksum" ]] || die "no checksum for $zip in $sums"
-print -r -- "$checksum"
+printf '%s\n' "$checksum"
