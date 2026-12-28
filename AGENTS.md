@@ -13,7 +13,7 @@
 ## Learned Workspace Facts
 
 - Phi Phi Island is a macOS 14+ Apple Silicon menu-bar accessory (`LSUIElement`) with bundle id `app.phiphi.island`. `mise run build` wraps `./scripts/build.sh` with `swiftc`. Settings stays on accessory policy so the app stays out of the Dock and Cmd-Tab.
-- The git repository root is this workspace; origin is `https://github.com/zestzero/railay-island.git` and the default branch is `main`. The local checkout folder remains `krabi-island`.
+- The git repository root is this workspace; origin is `https://github.com/zestzero/phi-phi-island.git` and the default branch is `main`. The local checkout folder remains `phi-phi-island`.
 - Now Playing uses the vendored BSD-3 `mediaremote-adapter` under `third_party/`; `mise install` provides CMake, and the first build compiles that helper with CMake.
 - The island presents compact, peek, and expanded states. The highest-ranked presentable source owns compact wings and the expanded card; default order is Music, ChatGPT, Orca, Cursor.
 - ChatGPT, Orca, and Cursor status plugins are built-in modules under `src/plugins/`; enablement persists in UserDefaults keys `plugin.<id>.enabled`, and ranking persists in `island.sourcePriority`.

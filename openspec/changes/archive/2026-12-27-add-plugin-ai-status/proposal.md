@@ -2,7 +2,7 @@
 
 ## Why
 
-Krabi Island currently shows only Now Playing. People running ChatGPT, Orca, and Cursor have no glanceable way to see whether those tools are idle, generating, or waiting on them. The island needs a built-in plugin host so those tools can report busy/idle status without replacing media.
+Phi Phi Island currently shows only Now Playing. People running ChatGPT, Orca, and Cursor have no glanceable way to see whether those tools are idle, generating, or waiting on them. The island needs a built-in plugin host so those tools can report busy/idle status without replacing media.
 
 ## What Changes
 

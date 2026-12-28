@@ -36,7 +36,7 @@ The 8-second window is a design parameter, not a user-facing requirement. Pollin
 Extend `CompactKind` with `ai`. Media playing still wins. Expanded height grows to fit a three-row tool list under Now Playing, staying inside the 760×380 canvas. Menu-bar items persist enable flags in `UserDefaults` keys `plugin.<id>.enabled`.
 
 ### Build
-Change `scripts/build.sh` to compile `src/**/*.swift` so `src/plugins/` is included. Keep a single `KrabiIsland` binary.
+Change `scripts/build.sh` to compile `src/**/*.swift` so `src/plugins/` is included. Keep a single `PhiPhiIsland` binary.
 
 ## Risks / Trade-offs
 
