@@ -70,12 +70,13 @@ restore_plist() {
 }
 trap restore_plist EXIT
 
+"$ROOT/scripts/test.sh"
+
 if [[ "$first_release" != "1" ]]; then
   "$ROOT/scripts/set-version.sh" "$version" "$build"
   restore_needed=1
 fi
 
-"$ROOT/scripts/test.sh"
 "$ROOT/scripts/build.sh"
 "$ROOT/scripts/package.sh"
 
