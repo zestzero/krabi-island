@@ -17,7 +17,10 @@ final class SettingsController: NSObject, NSWindowDelegate {
             window.title = "Phi Phi Island Settings"
             window.isReleasedWhenClosed = false
             window.delegate = self
-            window.contentView = NSHostingView(rootView: SettingsView())
+            let hostingView = NSHostingView(rootView: SettingsView())
+            hostingView.frame = window.contentView!.bounds
+            hostingView.autoresizingMask = [.width, .height]
+            window.contentView = hostingView
             window.center()
             self.window = window
         }

@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-private enum SettingsSection: String, CaseIterable, Identifiable {
+private enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
     case general
     case agents
     case appearance
@@ -29,36 +29,46 @@ private enum SettingsSection: String, CaseIterable, Identifiable {
 }
 
 struct SettingsView: View {
-    @State private var selection: SettingsSection? = .general
+    @State private var selection: SettingsSection = .general
 
     var body: some View {
-        NavigationSplitView {
-            List(SettingsSection.allCases, selection: $selection) { section in
-                Label(section.title, systemImage: section.systemImage)
-            }
-            .navigationSplitViewColumnWidth(min: 160, ideal: 180, max: 220)
-        } detail: {
-            Group {
-                switch selection ?? .general {
-                case .general:
-                    GeneralSettingsPane()
-                case .agents:
-                    AgentsSettingsPane()
-                case .appearance:
-                    SettingsPlaceholderPane(
-                        title: "Appearance",
-                        message: "Island theme and loading customization are coming later."
-                    )
-                case .about:
-                    SettingsPlaceholderPane(
-                        title: "About",
-                        message: "App description and feedback links will appear here in the next release."
-                    )
+        HStack(spacing: 0) {
+            List(selection: $selection) {
+                ForEach(SettingsSection.allCases) { section in
+                    Label(section.title, systemImage: section.systemImage)
+                        .tag(section)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .listStyle(.sidebar)
+            .frame(minWidth: 160, idealWidth: 180, maxWidth: 200)
+
+            Divider()
+
+            settingsDetail(for: selection)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(Color(nsColor: .windowBackgroundColor))
         }
         .frame(minWidth: 640, minHeight: 480)
+    }
+
+    @ViewBuilder
+    private func settingsDetail(for section: SettingsSection) -> some View {
+        switch section {
+        case .general:
+            GeneralSettingsPane()
+        case .agents:
+            AgentsSettingsPane()
+        case .appearance:
+            SettingsPlaceholderPane(
+                title: "Appearance",
+                message: "Island theme and loading customization are coming later."
+            )
+        case .about:
+            SettingsPlaceholderPane(
+                title: "About",
+                message: "App description and feedback links will appear here in the next release."
+            )
+        }
     }
 }
 
@@ -69,13 +79,15 @@ private struct GeneralSettingsPane: View {
         let order = settings.sourceOrder
         let _ = MediaModel.shared.playing
 
-        VStack(alignment: .leading, spacing: 18) {
-            Text("Priority")
-                .font(.system(size: 13, weight: .semibold))
-            Text("Drag sources to set order. The island shows the highest source that is currently active.")
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Priority")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("Drag sources to set order. The island shows the highest source that is currently active.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             List {
                 ForEach(Array(order.enumerated()), id: \.element) { index, id in
@@ -99,6 +111,7 @@ private struct GeneralSettingsPane: View {
             .listStyle(.inset(alternatesRowBackgrounds: true))
         }
         .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
@@ -108,13 +121,15 @@ private struct AgentsSettingsPane: View {
     var body: some View {
         let _ = plugins.snapshots
 
-        VStack(alignment: .leading, spacing: 18) {
-            Text("Agents")
-                .font(.system(size: 13, weight: .semibold))
-            Text("Turn built-in status plugins on or off. Disabled agents do not compete for the island.")
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Agents")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("Turn built-in status plugins on or off. Disabled agents do not compete for the island.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             List {
                 ForEach(IslandSource.pluginIDs, id: \.self) { id in
@@ -139,6 +154,7 @@ private struct AgentsSettingsPane: View {
             .listStyle(.inset(alternatesRowBackgrounds: true))
         }
         .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
@@ -157,5 +173,6 @@ private struct SettingsPlaceholderPane: View {
             Spacer()
         }
         .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
