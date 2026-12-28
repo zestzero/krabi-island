@@ -23,6 +23,6 @@ Implementation is phased. Complete each phase before starting the next unless yo
 
 ## 4. Phase 4 — Documentation and visual validation
 
-- [ ] 4.1 Update README Settings section for sidebar sections, drag reorder, and Agents location for plugin controls
-- [ ] 4.2 Refresh live Settings screenshots used in README per project conventions
-- [ ] 4.3 Final `mise run build` and `mise run test`; smoke-test priority drag persistence across relaunch
+- [x] 4.1 Update README Settings section for sidebar sections, drag reorder, and Agents location for plugin controls
+- [x] 4.2 Refresh live Settings screenshots used in README per project conventions
+- [x] 4.3 Final `mise run build` and `mise run test`; smoke-test priority drag persistence across relaunch

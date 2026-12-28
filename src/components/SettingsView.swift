@@ -10,39 +10,12 @@ private enum SettingsLinks {
     }
 }
 
-private enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
-    case general
-    case agents
-    case appearance
-    case about
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .general: return "General"
-        case .agents: return "Agents"
-        case .appearance: return "Appearance"
-        case .about: return "About"
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .general: return "gearshape"
-        case .agents: return "cpu"
-        case .appearance: return "paintbrush"
-        case .about: return "info.circle"
-        }
-    }
-}
-
 struct SettingsView: View {
-    @State private var selection: SettingsSection = .general
+    @Bindable private var navigation = SettingsNavigation.shared
 
     var body: some View {
         HStack(spacing: 0) {
-            List(selection: $selection) {
+            List(selection: $navigation.selection) {
                 ForEach(SettingsSection.allCases) { section in
                     Label(section.title, systemImage: section.systemImage)
                         .tag(section)
@@ -53,7 +26,7 @@ struct SettingsView: View {
 
             Divider()
 
-            settingsDetail(for: selection)
+            settingsDetail(for: navigation.selection)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .background(Color(nsColor: .windowBackgroundColor))
         }

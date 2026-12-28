@@ -138,7 +138,13 @@ enum Debug {
         case "/snapshot":
             if let path = q("path") { IslandController.shared?.snapshot(to: path) }
         case "/settings":
-            SettingsController.shared.show()
+            let section = q("section").flatMap(SettingsSection.init(rawValue:))
+            SettingsController.shared.show(section: section)
+            if let path = q("snapshot") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+                    SettingsController.shared.snapshot(to: path)
+                }
+            }
         case "/priority":
             if let raw = q("order") {
                 SettingsStore.shared.setOrder(raw.split(separator: ",").map { String($0) })
