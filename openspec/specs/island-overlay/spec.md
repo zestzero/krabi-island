@@ -71,11 +71,15 @@ The menu-bar item SHALL offer Show Island, Settings, and Quit. The global shortc
 - **THEN** the Settings window opens
 
 ### Requirement: Compact AI activity
-The compact island SHALL show the highest-ranked presentable source. Music is presentable while playing. An enabled plugin is presentable while busy or waiting. A winning AI tool SHALL show that tool on the left and an activity indicator on the right.
+The compact island SHALL show the highest-ranked presentable source. Music is presentable while playing. An enabled plugin is presentable while busy or waiting. A winning AI tool SHALL show that tool on the left and an activity indicator on the right. The indicator SHALL pulse only while the winning tool is busy and Reduce Motion is off. While the tool is waiting, the indicator SHALL remain visible and still, with the accessibility label “Waiting”.
 
 #### Scenario: AI wings while media idle
 - **WHEN** media is not playing and an enabled plugin is busy or waiting
 - **THEN** the compact island shows AI activity wings for the highest-ranked presentable plugin
+
+#### Scenario: The winning tool waits and resumes
+- **WHEN** the same AI tool remains the winner as it changes from busy to waiting and back to busy with Reduce Motion off
+- **THEN** its compact wings stay visible, and the indicator stops pulsing while waiting and resumes pulsing when busy again
 
 #### Scenario: Higher-ranked tool beats music
 - **WHEN** media is playing and a higher-ranked enabled plugin is busy or waiting
