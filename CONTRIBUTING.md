@@ -13,6 +13,8 @@ mise run test
 open "build/Phi Phi Island.app"
 ```
 
+`mise run build` writes `compile_commands.json` at the repo root so SourceKit-LSP can resolve cross-file symbols without an Xcode project. After adding Swift files under `src/`, run `mise run build` or `mise run index` to refresh it.
+
 The first build compiles the vendored Now Playing helper in `third_party/mediaremote-adapter/`.
 
 ## Workflow

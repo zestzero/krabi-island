@@ -6,6 +6,10 @@ gh = "2.108.0"
 description = "Build Phi Phi Island.app"
 run = "./scripts/build.sh"
 
+[tasks.index]
+description = "Regenerate compile_commands.json for editor Swift indexing"
+run = "./scripts/generate-compile-commands.sh"
+
 [tasks.test]
 description = "Run unit tests"
 run = "./scripts/test.sh"

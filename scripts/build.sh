@@ -71,5 +71,8 @@ fi
 codesign --force --sign - --timestamp=none "$APP"
 codesign -v --deep "$APP"
 
+echo "==> Updating compile_commands.json for SourceKit"
+"$ROOT/scripts/generate-compile-commands.sh"
+
 echo "==> Done"
 echo "$APP"

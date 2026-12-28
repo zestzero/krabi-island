@@ -8,6 +8,7 @@ Implementation is phased. Complete each phase before starting the next unless yo
 - [x] 1.2 Implement General detail: priority copy plus reorderable list of four sources via drag-and-drop using `SettingsStore.move(from:to:)`; remove chevron up/down from the UI
 - [x] 1.3 Bump Settings window minimum size in `SettingsController` for sidebar layout; verify `mise run build` succeeds
 - [x] 1.4 Run unit tests (`mise run test`); verify `AppActivationTests` still pass (accessory policy with Settings open)
+- [x] 1.5 Generate `compile_commands.json` (build hook + `mise run index`) so SourceKit resolves settings sources without an Xcode project
 
 ## 2. Phase 2 — Agents
 
