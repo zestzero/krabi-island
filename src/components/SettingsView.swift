@@ -1,39 +1,21 @@
 import AppKit
 import SwiftUI
 
-private enum SettingsSection: String, CaseIterable, Identifiable, Hashable {
-    case general
-    case agents
-    case appearance
-    case about
+private enum SettingsLinks {
+    static let repository = URL(string: "https://github.com/zestzero/phi-phi-island")!
+    static let feedback = URL(string: "https://github.com/zestzero/phi-phi-island/issues/new")!
 
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .general: return "General"
-        case .agents: return "Agents"
-        case .appearance: return "Appearance"
-        case .about: return "About"
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .general: return "gearshape"
-        case .agents: return "cpu"
-        case .appearance: return "paintbrush"
-        case .about: return "info.circle"
-        }
+    static func open(_ url: URL) {
+        NSWorkspace.shared.open(url)
     }
 }
 
 struct SettingsView: View {
-    @State private var selection: SettingsSection = .general
+    @Bindable private var navigation = SettingsNavigation.shared
 
     var body: some View {
         HStack(spacing: 0) {
-            List(selection: $selection) {
+            List(selection: $navigation.selection) {
                 ForEach(SettingsSection.allCases) { section in
                     Label(section.title, systemImage: section.systemImage)
                         .tag(section)
@@ -44,7 +26,7 @@ struct SettingsView: View {
 
             Divider()
 
-            settingsDetail(for: selection)
+            settingsDetail(for: navigation.selection)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .background(Color(nsColor: .windowBackgroundColor))
         }
@@ -59,15 +41,9 @@ struct SettingsView: View {
         case .agents:
             AgentsSettingsPane()
         case .appearance:
-            SettingsPlaceholderPane(
-                title: "Appearance",
-                message: "Island theme and loading customization are coming later."
-            )
+            AppearanceSettingsPane()
         case .about:
-            SettingsPlaceholderPane(
-                title: "About",
-                message: "App description and feedback links will appear here in the next release."
-            )
+            AboutSettingsPane()
         }
     }
 }
@@ -158,18 +134,47 @@ private struct AgentsSettingsPane: View {
     }
 }
 
-private struct SettingsPlaceholderPane: View {
-    let title: String
-    let message: String
-
+private struct AppearanceSettingsPane: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title)
+            Text("Appearance")
                 .font(.system(size: 13, weight: .semibold))
-            Text(message)
+            Text("Island theme and loading customization are not available yet. You will be able to pick a theme and customize the loading animation in a future update.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+private struct AboutSettingsPane: View {
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("About")
+                .font(.system(size: 13, weight: .semibold))
+            Text("Phi Phi Island is a menu-bar notch overlay for macOS. It shows the highest-priority active source—Music, ChatGPT, Orca, or Cursor—and keeps AI tool status private and coarse-grained.")
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Version \(appVersion)")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.tertiary)
+            HStack(spacing: 12) {
+                Button("View repository on GitHub") {
+                    SettingsLinks.open(SettingsLinks.repository)
+                }
+                Button("Send feedback") {
+                    SettingsLinks.open(SettingsLinks.feedback)
+                }
+            }
+            .controlSize(.regular)
             Spacer()
         }
         .padding(20)

@@ -17,12 +17,12 @@ Implementation is phased. Complete each phase before starting the next unless yo
 
 ## 3. Phase 3 — About and Appearance
 
-- [ ] 3.1 Implement About detail: app blurb, repository link, and feedback action opening GitHub issues via the default browser
-- [ ] 3.2 Implement Appearance detail: placeholder copy only (no new preferences)
-- [ ] 3.3 Manually verify About links open the correct URLs on macOS
+- [x] 3.1 Implement About detail: app blurb, repository link, and feedback action opening GitHub issues via the default browser
+- [x] 3.2 Implement Appearance detail: placeholder copy only (no new preferences)
+- [x] 3.3 Manually verify About links open the correct URLs on macOS
 
 ## 4. Phase 4 — Documentation and visual validation
 
-- [ ] 4.1 Update README Settings section for sidebar sections, drag reorder, and Agents location for plugin controls
-- [ ] 4.2 Refresh live Settings screenshots used in README per project conventions
-- [ ] 4.3 Final `mise run build` and `mise run test`; smoke-test priority drag persistence across relaunch
+- [x] 4.1 Update README Settings section for sidebar sections, drag reorder, and Agents location for plugin controls
+- [x] 4.2 Refresh live Settings screenshots used in README per project conventions
+- [x] 4.3 Final `mise run build` and `mise run test`; smoke-test priority drag persistence across relaunch

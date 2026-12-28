@@ -44,7 +44,21 @@ Hover the island to expand it, or click to pin it open. The expanded island show
 
 ## Settings
 
-Open Settings from the menu-bar icon. Rank Music, ChatGPT, Orca, and Cursor, turn plugins on or off, and read each tool’s live status. The default order is Music, ChatGPT, Orca, Cursor, so playback still wins until you reorder.
+Open **Settings…** from the menu-bar icon. A sidebar groups options into **General**, **Agents**, **Appearance**, and **About**.
+
+![Settings General pane with drag-to-reorder source priority](docs/screenshots/settings-general.png)
+
+**General** — drag Music, ChatGPT, Orca, and Cursor to set island priority. Music shows Playing or Idle while something is active.
+
+![Settings Agents pane with plugin toggles and live status](docs/screenshots/settings-agents.png)
+
+**Agents** — turn ChatGPT, Orca, and Cursor on or off and read each tool’s live status.
+
+**Appearance** — island theme and loading customization are planned; the pane explains that for now.
+
+**About** — short app description, version, a link to the GitHub repository, and feedback via GitHub issues.
+
+The default priority order is Music, ChatGPT, Orca, Cursor, so playback still wins until you reorder.
 
 ## Use
 
