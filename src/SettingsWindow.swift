@@ -9,7 +9,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
     func show() {
         if window == nil {
             let window = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 420, height: 460),
+                contentRect: NSRect(x: 0, y: 0, width: 640, height: 480),
                 styleMask: [.titled, .closable, .miniaturizable],
                 backing: .buffered,
                 defer: false
@@ -17,7 +17,10 @@ final class SettingsController: NSObject, NSWindowDelegate {
             window.title = "Phi Phi Island Settings"
             window.isReleasedWhenClosed = false
             window.delegate = self
-            window.contentView = NSHostingView(rootView: SettingsView())
+            let hostingView = NSHostingView(rootView: SettingsView())
+            hostingView.frame = window.contentView!.bounds
+            hostingView.autoresizingMask = [.width, .height]
+            window.contentView = hostingView
             window.center()
             self.window = window
         }
