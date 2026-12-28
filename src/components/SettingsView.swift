@@ -1,23 +1,93 @@
 import AppKit
 import SwiftUI
 
+private enum SettingsSection: String, CaseIterable, Identifiable {
+    case general
+    case agents
+    case appearance
+    case about
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .general: return "General"
+        case .agents: return "Agents"
+        case .appearance: return "Appearance"
+        case .about: return "About"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .general: return "gearshape"
+        case .agents: return "cpu"
+        case .appearance: return "paintbrush"
+        case .about: return "info.circle"
+        }
+    }
+}
+
 struct SettingsView: View {
+    @State private var selection: SettingsSection? = .general
+
     var body: some View {
-        let settings = SettingsStore.shared
-        let plugins = PluginStatusModel.shared
+        NavigationSplitView {
+            List(SettingsSection.allCases, selection: $selection) { section in
+                Label(section.title, systemImage: section.systemImage)
+            }
+            .navigationSplitViewColumnWidth(min: 160, ideal: 180, max: 220)
+        } detail: {
+            Group {
+                switch selection ?? .general {
+                case .general:
+                    GeneralSettingsPane()
+                case .agents:
+                    SettingsPlaceholderPane(
+                        title: "Agents",
+                        message: "Agent controls and live status will appear here in the next release."
+                    )
+                case .appearance:
+                    SettingsPlaceholderPane(
+                        title: "Appearance",
+                        message: "Island theme and loading customization are coming later."
+                    )
+                case .about:
+                    SettingsPlaceholderPane(
+                        title: "About",
+                        message: "App description and feedback links will appear here in the next release."
+                    )
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+        .frame(minWidth: 640, minHeight: 480)
+    }
+}
+
+private struct GeneralSettingsPane: View {
+    private let settings = SettingsStore.shared
+    private let plugins = PluginStatusModel.shared
+
+    var body: some View {
+        let _ = plugins.snapshots
+        let order = settings.sourceOrder
+
         VStack(alignment: .leading, spacing: 18) {
             Text("Priority")
                 .font(.system(size: 13, weight: .semibold))
-            Text("The island shows the highest source that is currently active.")
+            Text("Drag sources to set order. The island shows the highest source that is currently active.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
-            VStack(spacing: 6) {
-                ForEach(Array(settings.sourceOrder.enumerated()), id: \.element) { index, id in
+                .fixedSize(horizontal: false, vertical: true)
+
+            List {
+                ForEach(Array(order.enumerated()), id: \.element) { index, id in
                     HStack(spacing: 10) {
                         Text("\(index + 1)")
                             .font(.system(size: 12, weight: .semibold).monospacedDigit())
                             .foregroundStyle(.secondary)
-                            .frame(width: 16)
+                            .frame(width: 16, alignment: .trailing)
                         Text(IslandSource.displayName(id))
                             .font(.system(size: 13, weight: .medium))
                         Spacer()
@@ -36,23 +106,30 @@ struct SettingsView: View {
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundStyle(.secondary)
                         }
-                        Button { settings.moveUp(id) } label: {
-                            Image(systemName: "chevron.up")
-                        }
-                        .disabled(index == 0)
-                        Button { settings.moveDown(id) } label: {
-                            Image(systemName: "chevron.down")
-                        }
-                        .disabled(index == settings.sourceOrder.count - 1)
                     }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.05)))
                 }
+                .onMove { settings.move(from: $0, to: $1) }
             }
+            .listStyle(.inset(alternatesRowBackgrounds: true))
+        }
+        .padding(20)
+    }
+}
+
+private struct SettingsPlaceholderPane: View {
+    let title: String
+    let message: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.system(size: 13, weight: .semibold))
+            Text(message)
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer()
         }
         .padding(20)
-        .frame(minWidth: 420, minHeight: 460)
     }
 }
