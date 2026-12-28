@@ -35,6 +35,7 @@ make_repo() {
   mkdir -p "$dir/assets" "$dir/scripts" "$dir/bin"
   print "build/" > "$dir/.gitignore"
   cp "$ROOT/assets/Info.plist" "$dir/assets/Info.plist"
+  PHIPHI_ROOT="$dir" "$ROOT/scripts/set-version.sh" "0.1.0" "1"
   cp "$ROOT/scripts/next-version.sh" "$dir/scripts/next-version.sh"
   cp "$ROOT/scripts/set-version.sh" "$dir/scripts/set-version.sh"
   cp "$ROOT/scripts/release-notes.sh" "$dir/scripts/release-notes.sh"
