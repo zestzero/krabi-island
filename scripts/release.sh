@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Publish a Railay Island GitHub Release from this Mac.
+# Publish a Phi Phi Island GitHub Release from this Mac.
 set -euo pipefail
 
-if [[ -n "${RAILAY_ROOT:-}" ]]; then
-  ROOT="$RAILAY_ROOT"
+if [[ -n "${PHIPHI_ROOT:-}" ]]; then
+  ROOT="$PHIPHI_ROOT"
 else
   ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fi
@@ -79,7 +79,7 @@ fi
 "$ROOT/scripts/build.sh"
 "$ROOT/scripts/package.sh"
 
-plist_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$ROOT/build/Railay Island.app/Contents/Info.plist")"
+plist_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$ROOT/build/Phi Phi Island.app/Contents/Info.plist")"
 [[ "$plist_version" == "$version" ]] || die "built app version ${plist_version} does not match ${version}"
 
 if [[ "$first_release" != "1" ]]; then
@@ -89,17 +89,17 @@ if [[ "$first_release" != "1" ]]; then
   restore_needed=0
 fi
 
-git tag -a "v${version}" -m "Railay Island ${version}"
+git tag -a "v${version}" -m "Phi Phi Island ${version}"
 git push origin "v${version}"
 
 notes="$(mktemp)"
 "$ROOT/scripts/release-notes.sh" "$version" "$ROOT/build/dist/SHA256SUMS" > "$notes"
 gh release create "v${version}" \
-  --title "Railay Island ${version}" \
+  --title "Phi Phi Island ${version}" \
   --notes-file "$notes" \
-  "$ROOT/build/dist/Railay-Island-${version}-macos-arm64.zip" \
-  "$ROOT/build/dist/Railay-Island-${version}-macos-arm64.dmg" \
+  "$ROOT/build/dist/Phi-Phi-Island-${version}-macos-arm64.zip" \
+  "$ROOT/build/dist/Phi-Phi-Island-${version}-macos-arm64.dmg" \
   "$ROOT/build/dist/SHA256SUMS"
 rm -f "$notes"
 
-print "Published Railay Island ${version}"
+print "Published Phi Phi Island ${version}"

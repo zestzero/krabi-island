@@ -18,5 +18,5 @@
 
 ## Workflow follow-up
 
-- Merge the change to `main` so the first publish can create GitHub Release `Railay Island 0.1.0`.
+- Merge the change to `main` so the first publish can create GitHub Release `Phi Phi Island 0.1.0`.
 - Archive the change after the first successful publish.

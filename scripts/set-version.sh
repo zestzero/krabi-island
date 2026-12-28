@@ -19,8 +19,8 @@ if [[ ! "$build" =~ '^[0-9]+$' ]]; then
   exit 1
 fi
 
-if [[ -n "${RAILAY_ROOT:-}" ]]; then
-  ROOT="$RAILAY_ROOT"
+if [[ -n "${PHIPHI_ROOT:-}" ]]; then
+  ROOT="$PHIPHI_ROOT"
 else
   ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fi

@@ -54,7 +54,7 @@ test_first_release_keeps_plist_version() {
   dir="$(make_repo)"
   print "seed" > "$dir/README.md"
   commit_all "$dir" "feat: seed app"
-  output="$(RAILAY_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
+  output="$(PHIPHI_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
   expect_eq "$(read_field "$output" version)" "0.1.0" "first release keeps plist version"
   expect_eq "$(read_field "$output" build)" "1" "first release keeps plist build"
   expect_eq "$(read_field "$output" bump)" "none" "first release does not bump"
@@ -64,7 +64,7 @@ test_first_release_keeps_plist_version() {
 
 tag_first_release() {
   local dir="$1"
-  git -C "$dir" tag -a v0.1.0 -m "Railay Island 0.1.0"
+  git -C "$dir" tag -a v0.1.0 -m "Phi Phi Island 0.1.0"
 }
 
 test_docs_commit_bumps_patch() {
@@ -75,7 +75,7 @@ test_docs_commit_bumps_patch() {
   tag_first_release "$dir"
   print "docs" > "$dir/README.md"
   commit_all "$dir" "docs: clarify download steps"
-  output="$(RAILAY_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
+  output="$(PHIPHI_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
   expect_eq "$(read_field "$output" version)" "0.1.1" "docs commit bumps patch"
   expect_eq "$(read_field "$output" build)" "2" "patch release increments build"
   expect_eq "$(read_field "$output" bump)" "patch" "docs commit is a patch bump"
@@ -91,7 +91,7 @@ test_feat_commit_bumps_minor() {
   tag_first_release "$dir"
   print "feature" > "$dir/feature.txt"
   commit_all "$dir" "feat: add island glow"
-  output="$(RAILAY_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
+  output="$(PHIPHI_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
   expect_eq "$(read_field "$output" version)" "0.2.0" "feat commit bumps minor"
   expect_eq "$(read_field "$output" bump)" "minor" "feat commit is a minor bump"
   rm -rf "$dir"
@@ -105,7 +105,7 @@ test_breaking_commit_bumps_major() {
   tag_first_release "$dir"
   print "break" > "$dir/break.txt"
   commit_all "$dir" $'feat!: rename bundle id\n\nBREAKING CHANGE: old identity is gone'
-  output="$(RAILAY_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
+  output="$(PHIPHI_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
   expect_eq "$(read_field "$output" version)" "1.0.0" "breaking commit bumps major"
   expect_eq "$(read_field "$output" bump)" "major" "breaking commit is a major bump"
   rm -rf "$dir"
@@ -124,7 +124,7 @@ test_merge_and_release_commits_are_ignored() {
   git -C "$dir" merge -q --no-ff topic -m "Merge pull request #1 from example/topic"
   print "release" > "$dir/RELEASE"
   commit_all "$dir" "chore: release 0.1.1"
-  output="$(RAILAY_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
+  output="$(PHIPHI_ROOT="$dir" "$ROOT/scripts/next-version.sh")"
   expect_eq "$(read_field "$output" version)" "0.1.1" "merge and release commits do not hide the fix bump"
   expect_eq "$(read_field "$output" bump)" "patch" "ignored commits still leave a patch bump from fix"
   rm -rf "$dir"
@@ -133,7 +133,7 @@ test_merge_and_release_commits_are_ignored() {
 test_set_version_writes_plist() {
   local dir version build
   dir="$(make_repo)"
-  RAILAY_ROOT="$dir" "$ROOT/scripts/set-version.sh" "0.2.0" "4"
+  PHIPHI_ROOT="$dir" "$ROOT/scripts/set-version.sh" "0.2.0" "4"
   version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$dir/assets/Info.plist")"
   build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$dir/assets/Info.plist")"
   expect_eq "$version" "0.2.0" "set-version writes marketing version"

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Publishes downloadable Apple Silicon Railay Island builds from GitHub Releases whenever `main` changes.
+Publishes downloadable Apple Silicon Phi Phi Island builds from GitHub Releases whenever `main` changes.
 
 ## ADDED Requirements
 
@@ -22,7 +22,7 @@ Every merge to `main` SHALL publish a GitHub Release unless the head commit is t
 
 #### Scenario: First main publish
 - **WHEN** `main` is updated and no `vX.Y.Z` tag exists
-- **THEN** CI publishes GitHub Release `Railay Island 0.1.0` from the current app version without bumping
+- **THEN** CI publishes GitHub Release `Phi Phi Island 0.1.0` from the current app version without bumping
 
 #### Scenario: Later main publish
 - **WHEN** `main` is updated after `v0.1.0` exists
@@ -44,7 +44,7 @@ After the first release, the next version SHALL bump from the latest `vX.Y.Z` ta
 - **THEN** the published version increases the patch number
 
 ### Requirement: Downloadable Apple Silicon artifacts
-Each GitHub Release SHALL include `Railay-Island-<version>-macos-arm64.zip`, `Railay-Island-<version>-macos-arm64.dmg`, and `SHA256SUMS`. The packaged app SHALL be arm64, ad-hoc signed, and require macOS 14 or later.
+Each GitHub Release SHALL include `Phi-Phi-Island-<version>-macos-arm64.zip`, `Phi-Phi-Island-<version>-macos-arm64.dmg`, and `SHA256SUMS`. The packaged app SHALL be arm64, ad-hoc signed, and require macOS 14 or later.
 
 #### Scenario: Release assets
 - **WHEN** a release is published

@@ -1,24 +1,24 @@
 #!/bin/zsh
-# Package the built Railay Island app as a zip, DMG, and checksums.
+# Package the built Phi Phi Island app as a zip, DMG, and checksums.
 set -euo pipefail
 
-if [[ -n "${RAILAY_ROOT:-}" ]]; then
-  ROOT="$RAILAY_ROOT"
+if [[ -n "${PHIPHI_ROOT:-}" ]]; then
+  ROOT="$PHIPHI_ROOT"
 else
   ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fi
 
-APP="$ROOT/build/Railay Island.app"
+APP="$ROOT/build/Phi Phi Island.app"
 DIST="$ROOT/build/dist"
 
 if [[ ! -d "$APP" ]]; then
-  print -u2 "build/Railay Island.app is missing; run ./scripts/build.sh first"
+  print -u2 "build/Phi Phi Island.app is missing; run ./scripts/build.sh first"
   exit 1
 fi
 
 version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
-zip_name="Railay-Island-${version}-macos-arm64.zip"
-dmg_name="Railay-Island-${version}-macos-arm64.dmg"
+zip_name="Phi-Phi-Island-${version}-macos-arm64.zip"
+dmg_name="Phi-Phi-Island-${version}-macos-arm64.dmg"
 
 rm -rf "$DIST"
 mkdir -p "$DIST"
@@ -31,7 +31,7 @@ cleanup() {
 }
 trap cleanup EXIT
 cp -R "$APP" "$stage/"
-hdiutil create -volname "Railay Island ${version}" -srcfolder "$stage" -ov -format UDZO "$DIST/$dmg_name" >/dev/null
+hdiutil create -volname "Phi Phi Island ${version}" -srcfolder "$stage" -ov -format UDZO "$DIST/$dmg_name" >/dev/null
 
 (
   cd "$DIST"

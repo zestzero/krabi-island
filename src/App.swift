@@ -47,7 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             image.isTemplate = true
             button.image = image
-            button.setAccessibilityLabel("Railay Island")
+            button.setAccessibilityLabel("Phi Phi Island")
         }
         let menu = NSMenu()
         func add(_ title: String, _ action: Selector, _ key: String = "") {
@@ -57,7 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         add("Show Island", #selector(showIsland))
         add("Settings…", #selector(showSettings), ",")
         menu.addItem(.separator())
-        add("Quit Railay Island", #selector(quit), "q")
+        add("Quit Phi Phi Island", #selector(quit), "q")
         item.menu = menu
         statusItem = item
     }
@@ -201,15 +201,15 @@ enum Debug {
         let m = MediaModel.shared
         m.active = true
         m.playing = playing
-        m.title = "Railay"
-        m.artist = "Railay"
+        m.title = "Phi Phi"
+        m.artist = "Phi Phi"
         m.album = "Island"
         m.appName = "Music"
         m.duration = 214
         m.elapsedBase = 42
         m.stamp = Date()
         m.rate = playing ? 1 : 0
-        m.trackKey = "demo|Railay|Railay"
+        m.trackKey = "demo|Phi Phi|Phi Phi"
         m.accent = Color(red: 0.36, green: 0.78, blue: 0.72)
     }
 }

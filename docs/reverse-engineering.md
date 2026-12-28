@@ -1,6 +1,6 @@
 # Reverse engineering notes: Veylit 2.5.0
 
-Independent reconstruction notes for Railay Island. Primary evidence is the Veylit Swift source under `work/veylit`. Shipped-artifact evidence comes from REA against `work/Veylit.app` (extracted from `work/Veylit.dmg`). Hopper and Ghidra were not used: the interesting behavior is in Swift source plus bundle resources.
+Independent reconstruction notes for Phi Phi Island. Primary evidence is the Veylit Swift source under `work/veylit`. Shipped-artifact evidence comes from REA against `work/Veylit.app` (extracted from `work/Veylit.dmg`). Hopper and Ghidra were not used: the interesting behavior is in Swift source plus bundle resources.
 
 ## Shipped identity
 
@@ -118,15 +118,15 @@ Controls (`Engines.swift` lines 227–248):
 
 Expanded Now Playing is `MediaCard` (`Cards.swift` lines 30–69): artwork, title/artist, scrubber, transport. Empty state: “Nothing playing”. Scrubber uses elapsed/duration and seeks through `MediaModel.scrub` (`Cards.swift` lines 130–154; `Models.swift` lines 333–342).
 
-## Reconstruction rules for Railay Island
+## Reconstruction rules for Phi Phi Island
 
-Reimplement the recovered rules with Railay Island branding. Do not vendor Veylit Swift files. Vendor only `mediaremote-adapter`. Keep clone, DMG, extracted app, and REA JSON under `work/`.
+Reimplement the recovered rules with Phi Phi Island branding. Do not vendor Veylit Swift files. Vendor only `mediaremote-adapter`. Keep clone, DMG, extracted app, and REA JSON under `work/`.
 
 MVP scope: notch overlay, compact / peek / expanded, Now Playing wings and controls, menu-bar Show Island / Quit, `⌃⌥Space`. Out of scope: Drop, clipboard, notes, shelf, spaces, lock screen, privacy, Bluetooth, calendar, HUDs, updater, TelemetryDeck.
 
-## Railay Island verification on this Mac
+## Phi Phi Island verification on this Mac
 
-Built with `./scripts/build.sh` to `build/Railay Island.app`. This machine is a notched MacBook: `safeAreaInsets.top` measured as 38 pt, hardware notch body 220 pt.
+Built with `./scripts/build.sh` to `build/Phi Phi Island.app`. This machine is a notched MacBook: `safeAreaInsets.top` measured as 38 pt, hardware notch body 220 pt.
 
 Observed:
 

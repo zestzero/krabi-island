@@ -7,7 +7,7 @@ final class OrcaPlugin: IslandPlugin {
     let symbolName = "circle.hexagongrid"
     let bundleIDs = ["com.stablyai.orca"]
 
-    private let usageQueue = DispatchQueue(label: "railay.orca.usage", qos: .utility)
+    private let usageQueue = DispatchQueue(label: "phiphi.orca.usage", qos: .utility)
     private let usageLock = NSLock()
     private var cachedUsage: [UsageSample] = []
     private var lastUsageAt = Date.distantPast

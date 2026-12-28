@@ -4,4 +4,4 @@ Vendored from [ungive/mediaremote-adapter](https://github.com/ungive/mediaremote
 
 License: BSD 3-Clause. See `LICENSE` in this directory.
 
-Railay Island uses this helper because macOS has no public API for reading or controlling another app's Now Playing session. Only this third-party adapter is vendored; Veylit application source is not.
+Phi Phi Island uses this helper because macOS has no public API for reading or controlling another app's Now Playing session. Only this third-party adapter is vendored; Veylit application source is not.

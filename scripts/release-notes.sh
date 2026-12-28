@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Print GitHub Release notes for a Railay Island version.
+# Print GitHub Release notes for a Phi Phi Island version.
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
@@ -16,11 +16,11 @@ if [[ ! -f "$sums_file" ]]; then
 fi
 
 cat <<EOF
-Railay Island ${version} is a native notch overlay for macOS.
+Phi Phi Island ${version} is a native notch overlay for macOS.
 
 ## Download
 
-Download the zip or DMG, then move \`Railay Island.app\` to Applications.
+Download the zip or DMG, then move \`Phi Phi Island.app\` to Applications.
 
 This build is for Apple Silicon Macs running macOS 14 or later.
 
