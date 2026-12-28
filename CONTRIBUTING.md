@@ -69,3 +69,5 @@ mise run release
 ## Pull requests
 
 Describe the user-visible change, how you tested it, and any OpenSpec change still waiting to be archived. Keep the diff reviewable.
+
+New pull requests start from the [pull request template](.github/pull_request_template.md). Fill in each section, and mark any that do not apply.
