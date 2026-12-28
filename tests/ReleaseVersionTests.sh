@@ -28,6 +28,7 @@ make_repo() {
   cp "$ROOT/assets/Info.plist" "$dir/assets/Info.plist"
   cp "$ROOT/scripts/next-version.sh" "$dir/scripts/next-version.sh" 2>/dev/null || true
   cp "$ROOT/scripts/set-version.sh" "$dir/scripts/set-version.sh" 2>/dev/null || true
+  PHIPHI_ROOT="$dir" "$ROOT/scripts/set-version.sh" "0.1.0" "1"
   print "$dir"
 }
 
