@@ -12,8 +12,8 @@ Implementation is phased. Complete each phase before starting the next unless yo
 
 ## 2. Phase 2 — Agents
 
-- [ ] 2.1 Implement Agents detail: ChatGPT, Orca, and Cursor rows with live status and enable toggles; remove plugin toggles and AI status from General rows
-- [ ] 2.2 Verify disabling a plugin from Agents stops island contribution while Settings shows updated status when open on Agents
+- [x] 2.1 Implement Agents detail: ChatGPT, Orca, and Cursor rows with live status and enable toggles; remove plugin toggles and AI status from General rows
+- [x] 2.2 Verify disabling a plugin from Agents stops island contribution while Settings shows updated status when open on Agents
 
 ## 3. Phase 3 — About and Appearance
 

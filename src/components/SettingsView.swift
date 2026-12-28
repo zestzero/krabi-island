@@ -43,10 +43,7 @@ struct SettingsView: View {
                 case .general:
                     GeneralSettingsPane()
                 case .agents:
-                    SettingsPlaceholderPane(
-                        title: "Agents",
-                        message: "Agent controls and live status will appear here in the next release."
-                    )
+                    AgentsSettingsPane()
                 case .appearance:
                     SettingsPlaceholderPane(
                         title: "Appearance",
@@ -67,11 +64,10 @@ struct SettingsView: View {
 
 private struct GeneralSettingsPane: View {
     private let settings = SettingsStore.shared
-    private let plugins = PluginStatusModel.shared
 
     var body: some View {
-        let _ = plugins.snapshots
         let order = settings.sourceOrder
+        let _ = MediaModel.shared.playing
 
         VStack(alignment: .leading, spacing: 18) {
             Text("Priority")
@@ -91,17 +87,7 @@ private struct GeneralSettingsPane: View {
                         Text(IslandSource.displayName(id))
                             .font(.system(size: 13, weight: .medium))
                         Spacer()
-                        if id != IslandSource.music, let snapshot = plugins.snapshot(id: id) {
-                            Text(snapshot.displayStatus)
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                            Toggle("", isOn: Binding(
-                                get: { PluginHost.shared.isEnabled(id) },
-                                set: { PluginHost.shared.setEnabled(id, $0) }
-                            ))
-                            .labelsHidden()
-                            .toggleStyle(.switch)
-                        } else {
+                        if id == IslandSource.music {
                             Text(MediaModel.shared.playing ? "Playing" : "Idle")
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundStyle(.secondary)
@@ -109,6 +95,46 @@ private struct GeneralSettingsPane: View {
                     }
                 }
                 .onMove { settings.move(from: $0, to: $1) }
+            }
+            .listStyle(.inset(alternatesRowBackgrounds: true))
+        }
+        .padding(20)
+    }
+}
+
+private struct AgentsSettingsPane: View {
+    private let plugins = PluginStatusModel.shared
+
+    var body: some View {
+        let _ = plugins.snapshots
+
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Agents")
+                .font(.system(size: 13, weight: .semibold))
+            Text("Turn built-in status plugins on or off. Disabled agents do not compete for the island.")
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            List {
+                ForEach(IslandSource.pluginIDs, id: \.self) { id in
+                    HStack(spacing: 10) {
+                        Text(IslandSource.displayName(id))
+                            .font(.system(size: 13, weight: .medium))
+                        Spacer()
+                        if let snapshot = plugins.snapshot(id: id) {
+                            Text(snapshot.displayStatus)
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(.secondary)
+                        }
+                        Toggle("", isOn: Binding(
+                            get: { PluginHost.shared.isEnabled(id) },
+                            set: { PluginHost.shared.setEnabled(id, $0) }
+                        ))
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                    }
+                }
             }
             .listStyle(.inset(alternatesRowBackgrounds: true))
         }
