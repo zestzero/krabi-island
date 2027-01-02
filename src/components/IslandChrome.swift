@@ -13,13 +13,22 @@ struct IslandShape: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
+        var path = outline(in: rect)
+        path.closeSubpath()
+        return path
+    }
+
+    func outline(in rect: CGRect, screenTop: ClosedRange<CGFloat>? = nil) -> Path {
         let f = max(0, min(flare, rect.width / 4))
         let bodyWidth = rect.width - f * 2
         let r = max(0, min(radius, bodyWidth / 2, (rect.height - f) / 1.05))
         let reach = min(r * 1.18, bodyWidth / 2, rect.height - f)
         let c = r * 0.34
         var p = Path()
-        p.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        p.move(to: CGPoint(x: screenTop?.lowerBound ?? rect.minX, y: rect.minY))
+        if screenTop != nil {
+            p.addLine(to: CGPoint(x: rect.minX, y: rect.minY))
+        }
         p.addQuadCurve(to: CGPoint(x: rect.minX + f, y: rect.minY + f),
                        control: CGPoint(x: rect.minX + f, y: rect.minY))
         p.addLine(to: CGPoint(x: rect.minX + f, y: rect.maxY - reach))
@@ -33,8 +42,60 @@ struct IslandShape: Shape {
         p.addLine(to: CGPoint(x: rect.maxX - f, y: rect.minY + f))
         p.addQuadCurve(to: CGPoint(x: rect.maxX, y: rect.minY),
                        control: CGPoint(x: rect.maxX - f, y: rect.minY))
-        p.closeSubpath()
+        if let screenTop {
+            p.addLine(to: CGPoint(x: screenTop.upperBound, y: rect.minY))
+        }
         return p
+    }
+}
+
+struct IslandLoadingOutline: View, Animatable {
+    var shape: IslandShape
+    var islandWidth: CGFloat
+    var centerOffset: CGFloat
+    var cue: LoadingCue
+    @State private var sweepStart = Date()
+
+    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(islandWidth, shape.animatableData) }
+        set {
+            islandWidth = newValue.first
+            shape.animatableData = newValue.second
+        }
+    }
+
+    var body: some View {
+        let traveling = cue == .expandedTraveling
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: !traveling)) { context in
+            Canvas { graphics, size in
+                let rect = CGRect(
+                    x: (size.width - islandWidth) / 2 + centerOffset,
+                    y: 0, width: islandWidth, height: size.height
+                )
+                if traveling {
+                    let path = shape.outline(in: rect, screenTop: 0...size.width)
+                    let elapsed = max(0, context.date.timeIntervalSince(sweepStart))
+                    let trail: CGFloat = 0.10
+                    let head = elapsed.truncatingRemainder(dividingBy: 3) / 3 * (1 + trail)
+                    for band in 1...5 {
+                        let from = max(0, head - trail / CGFloat(band))
+                        let to = min(1, head)
+                        if from < to {
+                            graphics.stroke(
+                                path.trimmedPath(from: from, to: to),
+                                with: .color(.white.opacity(0.14)),
+                                style: StrokeStyle(lineWidth: 1.5, lineCap: .round)
+                            )
+                        }
+                    }
+                } else if cue == .expandedSteady {
+                    graphics.stroke(shape.outline(in: rect), with: .color(.white.opacity(0.35)), lineWidth: 1.5)
+                }
+            }
+        }
+        .onChange(of: traveling, initial: true) { _, active in
+            if active { sweepStart = Date() }
+        }
     }
 }
 

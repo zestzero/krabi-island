@@ -30,6 +30,8 @@ final class IslandController {
 
     let panel: IslandPanel
     private let host: IslandHostingView<IslandRoot>
+    private let loadingPanel: NSPanel
+    private let loadingHost: NSHostingView<IslandLoadingOverlay>
     private let model = IslandModel.shared
     private var screen: NSScreen
     private let canvas = CGSize(width: 760, height: 460)
@@ -59,6 +61,23 @@ final class IslandController {
         host.sizingOptions = []
         host.frame = NSRect(origin: .zero, size: canvas)
         panel.contentView = host
+
+        // The screen-edge sweep must let menu bar clicks pass through.
+        loadingPanel = NSPanel(
+            contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
+            backing: .buffered, defer: false
+        )
+        loadingPanel.level = NSWindow.Level(rawValue: panel.level.rawValue + 1)
+        loadingPanel.collectionBehavior = panel.collectionBehavior
+        loadingPanel.isOpaque = false
+        loadingPanel.backgroundColor = .clear
+        loadingPanel.hasShadow = false
+        loadingPanel.hidesOnDeactivate = false
+        loadingPanel.ignoresMouseEvents = true
+        loadingPanel.setAccessibilityElement(false)
+        loadingHost = NSHostingView(rootView: IslandLoadingOverlay(centerOffset: 0))
+        loadingHost.sizingOptions = []
+        loadingPanel.contentView = loadingHost
         IslandController.shared = self
 
         host.hitRect = { [weak self] in self?.localPillRect() ?? .zero }
@@ -66,6 +85,7 @@ final class IslandController {
 
         layout()
         panel.orderFrontRegardless()
+        loadingPanel.orderFrontRegardless()
         installMonitors()
         installObservers()
     }
@@ -92,6 +112,11 @@ final class IslandController {
         panel.setFrame(NSRect(x: (centerX - canvas.width / 2).rounded(),
                               y: screen.frame.maxY - canvas.height,
                               width: canvas.width, height: canvas.height), display: true)
+        loadingHost.rootView = IslandLoadingOverlay(centerOffset: panel.frame.midX - screen.frame.midX)
+        loadingPanel.setFrame(
+            NSRect(x: screen.frame.minX, y: panel.frame.minY, width: screen.frame.width, height: canvas.height),
+            display: true
+        )
     }
 
     private var pillRect: CGRect {
@@ -223,11 +248,13 @@ final class IslandController {
 
     func show() {
         panel.orderFrontRegardless()
+        loadingPanel.orderFrontRegardless()
         expand(pinned: true)
     }
 
     func hide() {
         collapse()
+        loadingPanel.orderOut(nil)
         panel.orderOut(nil)
     }
 
@@ -235,6 +262,31 @@ final class IslandController {
         host.layoutSubtreeIfNeeded()
         guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
         host.cacheDisplay(in: host.bounds, to: rep)
-        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+        let image = snapshotWithLoadingOutline(rep) ?? rep
+        try? image.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+    }
+
+    private func snapshotWithLoadingOutline(_ island: NSBitmapImageRep) -> NSBitmapImageRep? {
+        guard model.displayMode == .expanded, model.featuredPlugin?.phase == .busy,
+              SettingsStore.shared.loadingEffects.contains(.expandedBorder),
+              let islandImage = island.cgImage else { return nil }
+
+        loadingHost.layoutSubtreeIfNeeded()
+        guard let outline = loadingHost.bitmapImageRepForCachingDisplay(in: loadingHost.bounds) else { return nil }
+        loadingHost.cacheDisplay(in: loadingHost.bounds, to: outline)
+        guard let outlineImage = outline.cgImage,
+              let context = CGContext(
+                data: nil, width: islandImage.width, height: islandImage.height,
+                bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+              ) else { return nil }
+
+        let scale = CGFloat(islandImage.width) / host.bounds.width
+        context.draw(islandImage, in: CGRect(origin: .zero, size: CGSize(width: islandImage.width, height: islandImage.height)))
+        context.draw(outlineImage, in: CGRect(
+            x: (loadingPanel.frame.minX - panel.frame.minX) * scale, y: 0,
+            width: loadingHost.bounds.width * scale, height: loadingHost.bounds.height * scale
+        ))
+        return context.makeImage().map(NSBitmapImageRep.init(cgImage:))
     }
 }
