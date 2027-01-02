@@ -17,7 +17,13 @@ swiftc -swift-version 5 -module-name PriorityTests \
 swiftc -swift-version 5 -module-name IslandPresentationTests \
   -target "${ARCH}-apple-macosx14.0" \
   -o "$BUILD/IslandPresentationTests" \
+  "$ROOT/src/SourcePriority.swift" \
+  "$ROOT/src/OrcaDetails.swift" \
+  "$ROOT/src/plugins/ActivityProbe.swift" \
+  "$ROOT/src/plugins/PluginTypes.swift" \
   "$ROOT/src/IslandPresentation.swift" \
+  "$ROOT/src/Design.swift" \
+  "$ROOT/src/components/IslandChrome.swift" \
   "$ROOT/tests/IslandPresentationTests.swift"
 "$BUILD/IslandPresentationTests"
 swiftc -swift-version 5 -module-name AppActivationTests \

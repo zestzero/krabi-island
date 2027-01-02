@@ -135,11 +135,16 @@ private struct AgentsSettingsPane: View {
 }
 
 private struct AppearanceSettingsPane: View {
+    private let settings = SettingsStore.shared
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Appearance")
+            Text("Loading effects")
                 .font(.system(size: 13, weight: .semibold))
-            Text("Island theme and loading customization are not available yet. You will be able to pick a theme and customize the loading animation in a future update.")
+                .accessibilityAddTraits(.isHeader)
+            Toggle("Loading icon", isOn: enabled(.icon))
+            Toggle("Expanded border", isOn: enabled(.expandedBorder))
+            Text("Show activity in compact or expanded mode while the featured AI tool is busy.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -147,6 +152,13 @@ private struct AppearanceSettingsPane: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func enabled(_ effect: LoadingEffect) -> Binding<Bool> {
+        Binding(
+            get: { settings.loadingEffects.contains(effect) },
+            set: { settings.setLoadingEffect(effect, enabled: $0) }
+        )
     }
 }
 

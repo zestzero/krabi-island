@@ -54,7 +54,9 @@ Open **Settings…** from the menu-bar icon. A sidebar groups options into **Gen
 
 **Agents** — turn ChatGPT, Orca, and Cursor on or off and read each tool’s live status.
 
-**Appearance** — island theme and loading customization are planned; the pane explains that for now.
+**Appearance** has separate toggles for each loading effect. **Loading icon** is on by default and pulses the compact bars. **Expanded border** is off by default. When enabled, it sweeps from the screen's upper left, along the open island's left, bottom, and right edges, to the screen's upper right. With Reduce Motion enabled, these cues stay still.
+
+![Expanded border highlight traveling around the island while ChatGPT is Busy](docs/screenshots/expanded-loading-border.png)
 
 **About** — short app description, version, a link to the GitHub repository, and feedback via GitHub issues.
 

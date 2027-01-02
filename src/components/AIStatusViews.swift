@@ -16,40 +16,25 @@ struct AICompactIcon: View {
 
 struct ActivityPulse: View {
     var phase: PluginPhase
-    var color: Color
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var pulsing: Bool
 
     var body: some View {
-        let active = phase == .busy
-        let pulsing = active && !reduceMotion
-        Capsules(color: color, active: active, pulsing: pulsing)
-            .id(pulsing)
-            .accessibilityLabel(phase.label)
-    }
-
-    private struct Capsules: View {
-        var color: Color
-        var active: Bool
-        var pulsing: Bool
-        @State private var on = false
-
-        var body: some View {
-            let emphasized = active && (!pulsing || on)
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: !pulsing)) { context in
+            let elapsed = context.date.timeIntervalSinceReferenceDate
             HStack(spacing: 2) {
                 ForEach(0..<3, id: \.self) { index in
+                    let cycle = (elapsed - Double(index) * 0.12) / 0.9
+                    let emphasis = pulsing ? (1 - cos(cycle * 2 * .pi)) / 2 : (phase == .busy ? 1.0 : 0.0)
                     Capsule()
-                        .fill(color.opacity(emphasized ? 1 : 0.35))
-                        .frame(width: 3, height: emphasized ? 11 : 6)
-                        .animation(
-                            pulsing
-                                ? .easeInOut(duration: 0.45).repeatForever().delay(Double(index) * 0.12)
-                                : nil,
-                            value: on
-                        )
+                        .fill(.white.opacity(0.35 + 0.65 * emphasis))
+                        .frame(width: 3, height: 6 + 5 * emphasis)
                 }
             }
-            .onAppear { on = pulsing }
+            .frame(height: 12)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(phase.label)
+        .transition(.identity)
     }
 }
 

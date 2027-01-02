@@ -46,16 +46,16 @@ enum SourcePriority {
         return next
     }
 
-    static func registerDefaults() {
-        UserDefaults.standard.register(defaults: [key: IslandSource.defaultOrder])
+    static func registerDefaults(in defaults: UserDefaults) {
+        defaults.register(defaults: [key: IslandSource.defaultOrder])
     }
 
-    static func load() -> [String] {
-        sanitized(UserDefaults.standard.stringArray(forKey: key))
+    static func load(from defaults: UserDefaults) -> [String] {
+        sanitized(defaults.stringArray(forKey: key))
     }
 
-    static func save(_ ids: [String]) {
-        UserDefaults.standard.set(sanitized(ids), forKey: key)
+    static func save(_ ids: [String], in defaults: UserDefaults) {
+        defaults.set(sanitized(ids), forKey: key)
     }
 }
 
@@ -78,20 +78,49 @@ enum WinnerSelection {
     }
 }
 
+enum LoadingEffect: String, CaseIterable {
+    case icon
+    case expandedBorder
+
+    static let key = "island.loadingEffect"
+}
+
 @MainActor @Observable
 final class SettingsStore {
     static let shared = SettingsStore()
 
+    private let defaults: UserDefaults
     var sourceOrder: [String]
+    private(set) var loadingEffects: Set<LoadingEffect>
 
-    private init() {
-        SourcePriority.registerDefaults()
-        sourceOrder = SourcePriority.load()
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        SourcePriority.registerDefaults(in: defaults)
+        sourceOrder = SourcePriority.load(from: defaults)
+        if let stored = defaults.stringArray(forKey: LoadingEffect.key) {
+            let effects = stored.compactMap(LoadingEffect.init(rawValue:))
+            loadingEffects = effects.count == stored.count ? Set(effects) : [.icon]
+        } else if let stored = defaults.string(forKey: LoadingEffect.key),
+                  let effect = LoadingEffect(rawValue: stored) {
+            loadingEffects = [effect]
+        } else {
+            loadingEffects = [.icon]
+        }
+    }
+
+    func setLoadingEffect(_ effect: LoadingEffect, enabled: Bool) {
+        if enabled {
+            loadingEffects.insert(effect)
+        } else {
+            loadingEffects.remove(effect)
+        }
+        let stored = LoadingEffect.allCases.filter { loadingEffects.contains($0) }.map(\.rawValue)
+        defaults.set(stored, forKey: LoadingEffect.key)
     }
 
     func setOrder(_ ids: [String]) {
         sourceOrder = SourcePriority.sanitized(ids)
-        SourcePriority.save(sourceOrder)
+        SourcePriority.save(sourceOrder, in: defaults)
     }
 
     func move(from offsets: IndexSet, to destination: Int) {

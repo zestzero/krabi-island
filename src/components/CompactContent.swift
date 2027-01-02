@@ -4,6 +4,7 @@ import SwiftUI
 struct CompactContent: View {
     var featuredPlugin: PluginSnapshot?
     var compactKind: CompactKind
+    var pulsing: Bool
 
     var body: some View {
         let model = IslandModel.shared
@@ -48,8 +49,8 @@ struct CompactContent: View {
             Waveform(playing: MediaModel.shared.playing, color: MediaModel.shared.accent)
                 .frame(width: 16, height: 12).transition(pop)
         case .ai:
-            ActivityPulse(phase: featuredPlugin?.phase ?? .unknown, color: .white)
-                .frame(width: 16, height: 12).transition(pop)
+            ActivityPulse(phase: featuredPlugin?.phase ?? .unknown, pulsing: pulsing)
+                .frame(width: 16, height: 12)
         case .idle:
             EmptyView()
         }
